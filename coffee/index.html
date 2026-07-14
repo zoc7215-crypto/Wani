@@ -1,0 +1,2110 @@
+<!DOCTYPE html>
+<html lang="en" id="html-root">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Wanilla — Specialty Coffee Tashkent</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+/* ══ BASE ══ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'DM Sans',sans-serif;
+  background:#0e0804;
+  color:#f5ecd7;
+  overflow-x:hidden;
+}
+:root{
+  --black:#0e0804;
+  --dark:#1a0f07;
+  --cream:#f5ecd7;
+  --gold:#c9a96e;
+  --gold2:#e8c87a;
+  --green:#5c7a4e;
+  --border:rgba(201,169,110,0.15);
+  --r:12px;
+  --r2:20px;
+}
+h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:400;}
+h1{font-size:clamp(2.6rem,5.5vw,4.8rem);line-height:1.08;}
+h2{font-size:clamp(1.9rem,3.5vw,2.8rem);line-height:1.15;}
+h3{font-size:1.2rem;}
+p{line-height:1.75;color:rgba(245,236,215,0.55);}
+a{text-decoration:none;color:inherit;cursor:pointer;}
+em{font-style:italic;color:var(--gold);}
+
+/* ══ BUTTONS ══ */
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:13px 28px;border-radius:50px;border:none;
+  font-family:'DM Sans',sans-serif;font-size:0.87rem;font-weight:500;
+  cursor:pointer;transition:all .25s;letter-spacing:.03em;white-space:nowrap;
+}
+.btn-gold{background:var(--gold);color:var(--black);}
+.btn-gold:hover{background:var(--gold2);transform:translateY(-2px);box-shadow:0 8px 24px rgba(201,169,110,.35);}
+.btn-outline{background:transparent;color:var(--cream);border:1.5px solid rgba(245,236,215,.25);}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold);}
+.btn-dark{background:var(--dark);color:var(--cream);border:1.5px solid var(--border);}
+.btn-dark:hover{border-color:var(--gold);color:var(--gold);}
+.btn-small{padding:8px 16px;font-size:.8rem;}
+.btn-full{width:100%;justify-content:center;padding:15px;}
+
+/* ══ LOADER ══ */
+#loader{
+  position:fixed;inset:0;background:var(--black);z-index:9999;
+  display:flex;align-items:center;justify-content:center;
+  transition:opacity .6s ease,visibility .6s;
+}
+#loader.closed{opacity:0;visibility:hidden;}
+.loader-text{
+  font-family:'Cormorant Garamond',serif;
+  font-size:2rem;color:var(--gold);letter-spacing:.15em;
+  animation:loaderPulse 1.4s ease-in-out infinite;
+}
+@keyframes loaderPulse{0%,100%{opacity:.4;}50%{opacity:1;}}
+
+/* ══ NAV ══ */
+#nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  display:flex;align-items:center;
+  padding:0 56px;height:68px;
+  background:rgba(14,8,4,.88);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--border);
+  transition:box-shadow .3s;
+}
+#nav.shadow{box-shadow:0 4px 30px rgba(0,0,0,.6);}
+.nav-logo{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.85rem;font-weight:600;
+  color:var(--gold);letter-spacing:.1em;cursor:pointer;flex-shrink:0;
+  display:flex;align-items:baseline;gap:2px;
+}
+.nav-logo em{font-style:normal;color:var(--gold2);}
+.nav-links{
+  display:flex;gap:4px;margin-left:auto;list-style:none;
+}
+.nav-link{
+  display:block;padding:8px 16px;border-radius:50px;
+  font-size:.85rem;color:rgba(245,236,215,.5);
+  cursor:pointer;transition:all .2s;
+}
+.nav-link:hover,.nav-link.active{color:var(--cream);background:rgba(201,169,110,.1);}
+.nav-link.active{color:var(--gold);}
+.nav-btn{
+  margin-left:20px;flex-shrink:0;
+  padding:9px 22px;background:var(--gold);color:var(--black);
+  border:none;border-radius:50px;font-size:.85rem;font-weight:500;
+  cursor:pointer;transition:all .22s;
+}
+.nav-btn:hover{background:var(--gold2);transform:translateY(-1px);}
+.lang-switch{
+  display:flex;gap:2px;margin-left:16px;flex-shrink:0;
+  background:rgba(245,236,215,.05);border:1px solid var(--border);
+  border-radius:50px;padding:3px;
+}
+.lang-btn{
+  padding:5px 11px;border:none;background:none;border-radius:50px;
+  font-family:'DM Sans',sans-serif;font-size:.72rem;font-weight:500;
+  color:rgba(245,236,215,.4);cursor:pointer;transition:all .2s;letter-spacing:.03em;
+}
+.lang-btn.active{background:var(--gold);color:var(--black);}
+.lang-btn:hover:not(.active){color:var(--gold);}
+.nav-burger{
+  display:none;flex-direction:column;gap:6px;
+  background:none;border:none;cursor:pointer;padding:4px;margin-left:auto;
+}
+.nav-burger span{display:block;width:22px;height:1.5px;background:var(--cream);border-radius:2px;transition:.3s;}
+.nav-burger.open span:nth-child(1){transform:rotate(45deg) translate(5px,5px);}
+.nav-burger.open span:nth-child(2){opacity:0;}
+.nav-burger.open span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px);}
+
+/* Mobile menu */
+#mobile-menu{
+  display:none;position:fixed;top:68px;left:0;right:0;
+  z-index:999;background:rgba(14,8,4,.97);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+  flex-direction:column;padding:12px 0;
+}
+#mobile-menu.open{display:flex;}
+.mobile-link{
+  padding:14px 40px;color:rgba(245,236,215,.65);
+  font-size:1rem;cursor:pointer;transition:color .2s;
+}
+.mobile-link:hover{color:var(--gold);}
+.mobile-lang-switch{
+  display:flex;gap:8px;padding:14px 40px 6px;
+}
+.mobile-lang-switch .lang-btn{
+  border:1px solid var(--border);padding:6px 14px;
+}
+
+/* ══ PAGES ══ */
+.page{display:none;padding-top:68px;}
+.page.active{display:block;}
+
+/* ══ HERO ══ */
+.hero{
+  min-height:calc(100vh - 68px);
+  display:grid;grid-template-columns:1fr 1fr;
+  align-items:center;gap:40px;
+  padding:60px 56px;position:relative;overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 55% 55% at 70% 45%,rgba(201,169,110,.07) 0%,transparent 65%),
+    radial-gradient(ellipse 40% 50% at 20% 75%,rgba(92,122,78,.05) 0%,transparent 60%);
+  pointer-events:none;
+}
+.hero-particles{position:absolute;inset:0;pointer-events:none;overflow:hidden;}
+.particle{
+  position:absolute;border-radius:50%;
+  background:rgba(201,169,110,.12);
+  animation:particleFloat 7s ease-in-out infinite;
+}
+@keyframes particleFloat{0%,100%{transform:translateY(0) rotate(0deg);opacity:.5;}50%{transform:translateY(-22px) rotate(20deg);opacity:1;}}
+
+.hero-text{position:relative;z-index:1;}
+.hero-label{
+  display:flex;align-items:center;gap:12px;
+  font-size:.72rem;font-weight:500;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--gold);margin-bottom:22px;
+}
+.hero-label::before{content:'';width:24px;height:1px;background:var(--gold);}
+.hero-title{color:var(--cream);margin-bottom:22px;}
+.hero-desc{font-size:.95rem;line-height:1.8;margin-bottom:36px;max-width:440px;}
+.hero-buttons{display:flex;gap:14px;flex-wrap:wrap;}
+
+/* Coffee visual */
+.hero-visual{
+  position:relative;z-index:1;
+  display:flex;align-items:center;justify-content:center;
+}
+.coffee-circle{
+  position:absolute;width:380px;height:380px;border-radius:50%;
+  border:1px solid rgba(201,169,110,.1);
+  animation:circleRotate 25s linear infinite;
+}
+.coffee-circle::after{
+  content:'';position:absolute;inset:28px;border-radius:50%;
+  border:1px solid rgba(201,169,110,.06);
+}
+@keyframes circleRotate{from{transform:rotate(0);}to{transform:rotate(360deg);}}
+
+.cup-wrap{position:relative;z-index:1;}
+.cup-body{
+  width:180px;height:165px;
+  background:linear-gradient(150deg,#f8edd8,#e0cca0);
+  border-radius:12px 12px 34px 34px;
+  position:relative;overflow:hidden;
+  box-shadow:inset -5px 0 15px rgba(0,0,0,.1), 0 10px 40px rgba(0,0,0,.5);
+}
+.cup-liquid{
+  position:absolute;bottom:0;left:0;right:0;height:65%;
+  background:linear-gradient(180deg,#6b3a1e,#3d1d0a);
+  border-radius:0 0 30px 30px;
+}
+.cup-liquid::after{
+  content:'';position:absolute;top:0;left:5%;right:5%;height:10px;
+  background:rgba(201,169,110,.35);border-radius:50%;
+}
+.cup-shine{
+  position:absolute;top:12px;left:12px;width:20px;height:54px;
+  background:rgba(255,255,255,.45);border-radius:10px;transform:rotate(11deg);
+}
+.cup-saucer{
+  width:230px;height:18px;margin-left:-25px;margin-top:-5px;
+  background:linear-gradient(180deg,#e8d5a8,#d4c090);
+  border-radius:50%;
+  box-shadow:0 6px 20px rgba(0,0,0,.4);
+}
+.cup-handle{
+  position:absolute;right:-30px;top:52px;
+  width:38px;height:62px;
+  border:11px solid #e8d5a8;border-left:none;
+  border-radius:0 32px 32px 0;
+}
+.cup-shadow{
+  width:240px;height:22px;margin:10px auto 0;
+  background:rgba(0,0,0,.25);border-radius:50%;filter:blur(10px);
+}
+
+/* Steam */
+.steam-wrap{
+  position:absolute;top:-68px;left:50%;
+  transform:translateX(-50%);
+  display:flex;gap:16px;
+}
+.steam-line{
+  width:3px;border-radius:3px;
+  background:linear-gradient(to top,rgba(201,169,110,.45),transparent);
+  animation:steamRise 2.5s ease-in-out infinite;
+}
+.steam-line:nth-child(1){height:42px;animation-delay:0s;}
+.steam-line:nth-child(2){height:58px;animation-delay:.45s;}
+.steam-line:nth-child(3){height:38px;animation-delay:.9s;}
+@keyframes steamRise{
+  0%{transform:scaleX(1) translateY(0);opacity:.5;}
+  50%{transform:scaleX(1.5) translateY(-12px);opacity:1;}
+  100%{transform:scaleX(.8) translateY(-24px);opacity:0;}
+}
+
+/* Floating tags */
+.floating-tag{
+  position:absolute;
+  background:rgba(14,8,4,.9);
+  border:1px solid var(--border);
+  border-radius:10px;padding:10px 16px;
+  text-align:center;backdrop-filter:blur(6px);
+  animation:tagFloat 4s ease-in-out infinite;
+}
+.floating-tag strong{
+  display:block;font-family:'Cormorant Garamond',serif;
+  font-size:1.2rem;color:var(--gold);line-height:1;
+}
+.floating-tag span{font-size:.68rem;color:rgba(245,236,215,.4);}
+.ft-1{left:-105px;top:15px;animation-delay:0s;}
+.ft-2{right:-95px;top:35px;animation-delay:1.4s;}
+.ft-3{left:-88px;bottom:20px;animation-delay:2.7s;}
+@keyframes tagFloat{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+
+/* Hero stats */
+.hero-stats{
+  grid-column:1/-1;
+  display:grid;grid-template-columns:repeat(4,1fr);
+  border-top:1px solid var(--border);
+  margin-top:40px;padding-top:40px;
+}
+.stat-item{
+  text-align:center;padding:0 24px;
+  border-right:1px solid var(--border);
+}
+.stat-item:last-child{border-right:none;}
+.stat-number{
+  display:block;
+  font-family:'Cormorant Garamond',serif;
+  font-size:2.8rem;color:var(--gold);line-height:1;margin-bottom:6px;
+}
+.stat-item p{font-size:.78rem;color:rgba(245,236,215,.35);margin:0;}
+
+/* ══ TIMER BANNER ══ */
+.timer-banner{
+  background:var(--dark);
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  padding:28px 56px;
+  display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap;
+}
+.tb-label{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:6px;}
+.tb-title{font-family:'Cormorant Garamond',serif;font-size:1.7rem;margin-bottom:4px;}
+.tb-desc{font-size:.82rem;color:rgba(245,236,215,.4);}
+.timer{display:flex;align-items:center;gap:10px;}
+.timer-block{
+  text-align:center;min-width:66px;
+  background:rgba(201,169,110,.07);
+  border:1px solid var(--border);border-radius:10px;padding:10px 16px;
+}
+.timer-block .num{
+  display:block;font-family:'Cormorant Garamond',serif;
+  font-size:1.9rem;color:var(--gold);line-height:1;
+}
+.timer-block small{font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(245,236,215,.35);}
+.timer-colon{font-size:1.4rem;color:rgba(201,169,110,.5);}
+
+/* ══ SECTION TITLE ══ */
+.section-title{text-align:center;margin-bottom:52px;}
+.section-label{
+  display:block;font-size:.72rem;font-weight:500;
+  letter-spacing:.15em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:12px;
+}
+.section-title.light h2{color:var(--cream);}
+
+/* ══ BESTSELLERS ══ */
+.bestsellers{padding:88px 56px;}
+.bs-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:18px;}
+.bs-footer{text-align:center;margin-top:44px;}
+
+.product-card{
+  background:var(--dark);border-radius:var(--r2);
+  overflow:hidden;border:1px solid var(--border);
+  transition:transform .3s,box-shadow .3s;
+}
+.product-card:hover{transform:translateY(-6px);box-shadow:0 20px 60px rgba(0,0,0,.55);}
+.product-image{
+  height:190px;display:flex;align-items:center;
+  justify-content:center;position:relative;overflow:hidden;
+}
+.product-card.large .product-image{height:248px;}
+.bg1{background:linear-gradient(135deg,#2a1200,#6b3a1e);}
+.bg2{background:linear-gradient(135deg,#1a0f07,#3a1800);}
+.bg3{background:linear-gradient(135deg,#0a1220,#1a2840);}
+.bg4{background:linear-gradient(135deg,#0e0804,#2a1200);}
+.product-emoji{font-size:3.8rem;animation:emojiBounce 3.5s ease-in-out infinite;}
+@keyframes emojiBounce{0%,100%{transform:scale(1);}50%{transform:scale(1.1);}}
+.bestseller-badge{
+  position:absolute;top:12px;left:12px;
+  background:var(--gold);color:var(--black);
+  font-size:.65rem;font-weight:600;
+  padding:4px 11px;border-radius:20px;letter-spacing:.04em;
+}
+.product-info{padding:22px;}
+.product-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;gap:8px;}
+.product-top h3{font-family:'Cormorant Garamond',serif;font-size:1.15rem;color:var(--cream);}
+.product-origin{font-size:.72rem;color:rgba(245,236,215,.35);margin-top:2px;}
+.product-price{font-family:'Cormorant Garamond',serif;font-size:1.05rem;color:var(--gold);white-space:nowrap;}
+.product-info p{font-size:.83rem;color:rgba(245,236,215,.5);margin-bottom:14px;line-height:1.65;}
+.product-tags{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:14px;}
+.product-tags span{font-size:.65rem;padding:3px 9px;border-radius:20px;border:1px solid var(--border);color:rgba(201,169,110,.65);}
+.product-buttons{display:flex;align-items:center;gap:10px;}
+.heart-btn{
+  width:36px;height:36px;border-radius:50%;
+  background:none;border:1.5px solid var(--border);
+  color:rgba(245,236,215,.35);font-size:.95rem;
+  cursor:pointer;transition:all .22s;flex-shrink:0;
+}
+.heart-btn:hover,.heart-btn.favorited{border-color:#e74c3c;color:#e74c3c;background:rgba(231,76,60,.1);}
+
+/* ══ PROCESS ══ */
+.process{
+  position:relative;padding:88px 56px;
+  background:linear-gradient(135deg,#0e0804,#1a0f07);
+}
+.process::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 70% 60% at 50% 50%,rgba(201,169,110,.05) 0%,transparent 65%);
+  pointer-events:none;
+}
+.process-steps{
+  display:flex;align-items:flex-start;justify-content:center;
+  position:relative;z-index:1;
+}
+.process-step{
+  flex:1;min-width:150px;max-width:210px;
+  text-align:center;padding:28px 18px;
+}
+.process-number{
+  font-family:'Cormorant Garamond',serif;
+  font-size:3.5rem;color:rgba(201,169,110,.06);
+  line-height:1;margin-bottom:-10px;
+}
+.process-icon{
+  font-size:2.2rem;margin-bottom:16px;display:block;
+  animation:iconFloat 4s ease-in-out infinite;
+}
+.process-step:nth-child(3) .process-icon{animation-delay:1s;}
+.process-step:nth-child(5) .process-icon{animation-delay:2s;}
+.process-step:nth-child(7) .process-icon{animation-delay:3s;}
+@keyframes iconFloat{0%,100%{transform:translateY(0);}50%{transform:translateY(-7px);}}
+.process-step h4{font-family:'Cormorant Garamond',serif;font-size:1.15rem;color:var(--cream);margin-bottom:8px;}
+.process-step p{font-size:.82rem;color:rgba(245,236,215,.4);line-height:1.65;}
+.process-arrow{
+  display:flex;align-items:center;padding-top:44px;
+  color:rgba(201,169,110,.35);font-size:1.3rem;flex-shrink:0;
+}
+
+/* ══ REVIEWS ══ */
+.reviews{padding:88px 56px;overflow:hidden;}
+.reviews-track{position:relative;}
+.reviews-scroll{
+  display:flex;gap:20px;
+  transition:transform .45s cubic-bezier(.25,.46,.45,.94);
+}
+.review{
+  flex:0 0 340px;
+  background:var(--dark);border-radius:var(--r2);
+  padding:32px;border:1px solid var(--border);
+}
+.review.featured{background:var(--gold);}
+.review.featured p,.review.featured .review-name,.review.featured .review-role{color:var(--black);}
+.review.featured .review-stars{color:var(--black);}
+.review.featured .review-avatar{background:rgba(14,8,4,.2);color:var(--black);}
+.review-stars{color:var(--gold);font-size:.85rem;letter-spacing:2px;margin-bottom:16px;}
+.review p{font-size:.88rem;font-style:italic;line-height:1.75;margin-bottom:22px;color:rgba(245,236,215,.6);}
+.review-author{display:flex;align-items:center;gap:12px;}
+.review-avatar{
+  width:40px;height:40px;border-radius:50%;
+  background:var(--gold);color:var(--black);
+  display:flex;align-items:center;justify-content:center;
+  font-weight:600;font-size:1rem;flex-shrink:0;
+}
+.review-name{display:block;color:var(--cream);font-size:.86rem;font-weight:500;}
+.review-role{font-size:.73rem;color:rgba(245,236,215,.38);}
+.review-buttons{display:flex;gap:10px;justify-content:center;margin-top:28px;}
+.review-btn{
+  width:44px;height:44px;border-radius:50%;
+  background:var(--dark);border:1px solid var(--border);
+  color:var(--cream);font-size:1rem;
+  cursor:pointer;transition:all .22s;
+}
+.review-btn:hover{background:var(--gold);color:var(--black);border-color:var(--gold);}
+
+/* ══ NEWSLETTER ══ */
+.newsletter{
+  position:relative;padding:88px 56px;text-align:center;
+  background:linear-gradient(135deg,#1a0f07,#0e0804);overflow:hidden;
+}
+.newsletter::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 60% 80% at 50% 50%,rgba(201,169,110,.08) 0%,transparent 68%);
+  pointer-events:none;
+}
+.newsletter-content{position:relative;z-index:1;max-width:540px;margin:0 auto;}
+.newsletter-content h2{margin-bottom:10px;}
+.newsletter-content > p{margin-bottom:28px;}
+.newsletter-form{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
+.newsletter-input{
+  padding:13px 20px;border-radius:50px;
+  border:1.5px solid var(--border);background:rgba(245,236,215,.04);
+  font-family:'DM Sans',sans-serif;font-size:.88rem;
+  color:var(--cream);width:270px;outline:none;transition:border-color .2s;
+}
+.newsletter-input:focus{border-color:var(--gold);}
+.newsletter-input::placeholder{color:rgba(245,236,215,.28);}
+.newsletter-note{font-size:.72rem;color:rgba(245,236,215,.28);margin-top:14px;}
+
+/* ══ QUICK INFO ══ */
+.quick-info{background:var(--dark);border-top:1px solid var(--border);}
+.quick-info-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  padding:0 56px;
+}
+.quick-item{
+  display:flex;align-items:flex-start;gap:16px;
+  padding:36px 24px;border-right:1px solid var(--border);
+}
+.quick-item:last-child{border-right:none;}
+.quick-icon{font-size:1.7rem;flex-shrink:0;margin-top:2px;}
+.quick-item strong{display:block;color:var(--gold);font-size:.82rem;margin-bottom:5px;}
+.quick-item p{font-size:.82rem;line-height:1.65;margin:0;}
+
+/* ══ PAGE HERO ══ */
+.page-hero{
+  min-height:340px;display:flex;align-items:flex-end;
+  padding:72px 56px;position:relative;overflow:hidden;
+}
+.page-hero::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 70% 80% at 25% 60%,rgba(201,169,110,.07) 0%,transparent 60%);
+}
+.page-hero-content{position:relative;z-index:1;}
+.page-hero-label{
+  display:flex;align-items:center;gap:12px;
+  font-size:.7rem;color:rgba(201,169,110,.65);letter-spacing:.14em;
+  text-transform:uppercase;margin-bottom:12px;
+}
+.page-hero-label::before{content:'';width:20px;height:1px;background:rgba(201,169,110,.5);}
+.page-hero h1{color:var(--cream);}
+.page-hero p{font-size:.95rem;margin-top:10px;color:rgba(245,236,215,.5);}
+.hero-menu-bg{background:linear-gradient(135deg,#0e0804,#2a1200,#1a0f07);}
+.hero-story-bg{background:linear-gradient(135deg,#0e0804,#1a2a0e);}
+.hero-gallery-bg{background:linear-gradient(135deg,#0e0804,#1a1200,#2a1600);}
+.hero-contact-bg{background:linear-gradient(135deg,#0e0804,#0a1220);}
+
+/* ══ MENU ══ */
+.menu-section{padding:56px;}
+.filter-wrap{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:52px;justify-content:center;}
+.filter-btn{
+  padding:9px 22px;border-radius:50px;
+  border:1.5px solid var(--border);background:transparent;
+  font-family:'DM Sans',sans-serif;font-size:.84rem;
+  color:rgba(245,236,215,.48);cursor:pointer;transition:all .22s;
+}
+.filter-btn.active,.filter-btn:hover{background:var(--gold);color:var(--black);border-color:var(--gold);}
+
+.menu-category{margin-bottom:64px;}
+.menu-category.hidden{display:none;}
+.category-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.7rem;color:var(--cream);
+  padding-bottom:14px;margin-bottom:24px;
+  border-bottom:1px solid var(--border);
+}
+
+/* Horizontal scroll */
+.h-scroll{overflow-x:auto;cursor:grab;padding-bottom:12px;}
+.h-scroll:active{cursor:grabbing;}
+.h-scroll::-webkit-scrollbar{height:2px;}
+.h-scroll::-webkit-scrollbar-track{background:transparent;}
+.h-scroll::-webkit-scrollbar-thumb{background:var(--gold);border-radius:2px;}
+.h-track{display:flex;gap:14px;padding:4px 0;}
+
+.menu-card{
+  flex:0 0 248px;
+  background:var(--dark);border-radius:var(--r);
+  padding:20px;border:1px solid var(--border);
+  display:flex;gap:14px;align-items:flex-start;
+  transition:transform .25s,border-color .25s;
+}
+.menu-card:hover{transform:translateY(-4px);border-color:rgba(201,169,110,.3);}
+.card-icon{font-size:1.9rem;flex-shrink:0;}
+.card-info{flex:1;}
+.card-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:5px;gap:8px;}
+.card-top h3{font-family:'Cormorant Garamond',serif;font-size:1rem;color:var(--cream);}
+.card-price{font-family:'Cormorant Garamond',serif;font-size:.92rem;color:var(--gold);white-space:nowrap;}
+.card-info p{font-size:.78rem;color:rgba(245,236,215,.42);margin-bottom:12px;line-height:1.6;}
+.card-btn{
+  padding:6px 14px;border-radius:50px;background:none;
+  border:1px solid var(--border);color:rgba(201,169,110,.65);
+  font-family:'DM Sans',sans-serif;font-size:.76rem;
+  cursor:pointer;transition:all .22s;
+}
+.card-btn:hover{background:var(--gold);color:var(--black);border-color:var(--gold);}
+
+/* Specialty grid */
+.specialty-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+.specialty-card{
+  background:var(--dark);border-radius:var(--r);
+  padding:26px 22px;border:1px solid var(--border);
+  text-align:center;position:relative;
+  transition:all .25s;
+}
+.specialty-card:hover{border-color:rgba(201,169,110,.3);transform:translateY(-4px);}
+.specialty-badge{
+  position:absolute;top:-9px;right:14px;
+  background:var(--gold);color:var(--black);
+  font-size:.62rem;font-weight:600;padding:3px 9px;border-radius:20px;
+}
+.specialty-icon{font-size:2.3rem;margin-bottom:14px;}
+.specialty-card .card-top{justify-content:center;flex-direction:column;align-items:center;gap:4px;}
+.specialty-card .card-top h3{font-size:1.05rem;}
+.specialty-tags{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;margin:10px 0 14px;}
+.specialty-tags span{font-size:.63rem;padding:3px 8px;border-radius:12px;border:1px solid var(--border);color:rgba(201,169,110,.6);}
+
+/* ══ STORY ══ */
+.story-section{padding:56px;}
+.story-split{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start;margin-bottom:80px;}
+.story-text h2{font-size:2rem;margin-bottom:20px;}
+.story-text p{margin-bottom:14px;}
+.story-text .btn-gold{margin-top:12px;}
+
+.story-visual{border-radius:var(--r2);overflow:hidden;border:1px solid var(--border);}
+.story-image{height:290px;overflow:hidden;position:relative;}
+.story-image-inner{width:100%;height:100%;position:relative;}
+.story-sky{position:absolute;inset:0;background:linear-gradient(180deg,#1a3a5c,#3a6a9c);}
+.story-mountains{position:absolute;bottom:38%;left:0;right:0;height:50%;background:#3a5a30;clip-path:polygon(0 100%,12% 32%,28% 58%,44% 22%,60% 54%,74% 26%,88% 50%,100% 35%,100% 100%);}
+.story-hill{position:absolute;bottom:24%;left:0;right:0;height:40%;background:#4a6e38;clip-path:polygon(0 100%,10% 50%,24% 68%,40% 40%,55% 64%,70% 35%,85% 54%,100% 44%,100% 100%);}
+.story-trees{position:absolute;bottom:21%;left:28%;display:flex;gap:16px;}
+.story-tree{width:13px;height:34px;background:#2a4a20;clip-path:polygon(50% 0%,0% 100%,100% 100%);}
+.story-person{position:absolute;bottom:21%;right:34%;width:7px;height:17px;background:#6b3a1e;border-radius:2px;}
+.story-person::before{content:'';position:absolute;top:-7px;left:50%;transform:translateX(-50%);width:7px;height:7px;background:#c9a96e;border-radius:50%;}
+.story-caption{padding:13px 17px;font-size:.76rem;color:rgba(245,236,215,.32);background:var(--dark);}
+
+.story-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px;}
+.story-stat{background:var(--dark);border-radius:var(--r);padding:18px;border:1px solid var(--border);text-align:center;}
+.story-stat strong{display:block;font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--gold);}
+.story-stat span{font-size:.74rem;color:rgba(245,236,215,.38);}
+
+/* Values */
+.values{
+  background:var(--dark);margin:0 -56px;padding:72px 56px 72px;
+  border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+  margin-bottom:72px;
+}
+.values-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+.value-card{padding:28px 22px;border:1px solid var(--border);border-radius:var(--r);transition:border-color .3s;}
+.value-card:hover{border-color:rgba(201,169,110,.32);}
+.value-icon{font-size:1.7rem;margin-bottom:14px;}
+.value-card h3{font-family:'Cormorant Garamond',serif;font-size:1.05rem;color:var(--cream);margin-bottom:8px;}
+.value-card p{font-size:.82rem;line-height:1.65;}
+
+/* Team */
+.team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:52px;}
+.team-card{
+  text-align:center;padding:32px 20px;
+  background:var(--dark);border-radius:var(--r2);
+  border:1px solid var(--border);transition:all .3s;
+}
+.team-card:hover{transform:translateY(-5px);border-color:rgba(201,169,110,.28);}
+.team-avatar{
+  width:68px;height:68px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Cormorant Garamond',serif;font-size:1.7rem;
+  color:var(--black);margin:0 auto 18px;
+}
+.ta1{background:linear-gradient(135deg,#c9a96e,#8b5e3c);}
+.ta2{background:linear-gradient(135deg,#5c7a4e,#3a5a30);}
+.ta3{background:linear-gradient(135deg,#3d1d0a,#6b3a1e);}
+.ta4{background:linear-gradient(135deg,#a07830,#c9a96e);}
+.team-card h3{font-family:'Cormorant Garamond',serif;font-size:1.05rem;color:var(--cream);margin-bottom:5px;}
+.team-role{display:block;font-size:.72rem;color:var(--gold);margin-bottom:10px;}
+.team-card p{font-size:.8rem;line-height:1.6;}
+
+/* Awards */
+.awards-section{margin-top:72px;}
+.awards-list{border:1px solid var(--border);border-radius:var(--r2);overflow:hidden;}
+.award-item{
+  display:flex;align-items:center;gap:24px;
+  padding:22px 28px;border-bottom:1px solid var(--border);
+  background:var(--dark);transition:background .2s;
+}
+.award-item:last-child{border-bottom:none;}
+.award-item:hover{background:rgba(201,169,110,.04);}
+.award-year{font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--gold);min-width:52px;}
+.award-item strong{display:block;color:var(--cream);font-size:.88rem;margin-bottom:3px;}
+.award-item p{font-size:.78rem;color:rgba(245,236,215,.38);margin:0;}
+
+/* ══ GALLERY ══ */
+.gallery-section{padding:56px;}
+.gallery-tabs{display:flex;gap:8px;justify-content:center;margin-bottom:36px;}
+.gallery-tab{
+  padding:9px 22px;border-radius:50px;
+  border:1.5px solid var(--border);background:transparent;
+  font-family:'DM Sans',sans-serif;font-size:.84rem;
+  color:rgba(245,236,215,.45);cursor:pointer;transition:all .22s;
+}
+.gallery-tab.active,.gallery-tab:hover{background:var(--dark);border-color:var(--gold);color:var(--gold);}
+.gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:160px;gap:9px;}
+.gallery-item{border-radius:var(--r);overflow:hidden;position:relative;cursor:pointer;}
+.gallery-item.tall{grid-row:span 2;}
+.gallery-item.wide{grid-column:span 2;}
+.gallery-item.hidden{display:none;}
+.gallery-image{
+  width:100%;height:100%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:2.8rem;transition:transform .4s;
+}
+.gallery-item:hover .gallery-image{transform:scale(1.06);}
+.gc1{background:linear-gradient(135deg,#2a1200,#6b3a1e);}
+.gc2{background:linear-gradient(135deg,#1a2a0e,#3a5a2e);}
+.gc3{background:linear-gradient(135deg,#c9a96e,#8b5e3c);}
+.gc4{background:linear-gradient(135deg,#0a1220,#1a3050);}
+.gc5{background:linear-gradient(135deg,#1a0f07,#3d2008);}
+.gc6{background:linear-gradient(135deg,#0e0804,#2a1a07);}
+.gc7{background:linear-gradient(135deg,#3a5a2e,#c9a96e);}
+.gc8{background:linear-gradient(135deg,#1a2a0e,#4a6e38);}
+.gc9{background:linear-gradient(135deg,#2a1200,#c9a96e);}
+.gallery-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(14,8,4,.8),transparent 55%);
+  display:flex;align-items:flex-end;padding:13px;
+  opacity:0;transition:opacity .3s;
+}
+.gallery-item:hover .gallery-overlay{opacity:1;}
+.gallery-overlay span{color:var(--cream);font-size:.8rem;font-weight:500;}
+
+/* Lightbox */
+#lightbox{
+  position:fixed;inset:0;z-index:8000;
+  display:none;align-items:center;justify-content:center;
+}
+#lightbox.open{display:flex;}
+.lb-bg{position:absolute;inset:0;background:rgba(0,0,0,.88);backdrop-filter:blur(6px);}
+.lb-box{
+  position:relative;z-index:1;
+  background:var(--dark);border-radius:var(--r2);
+  overflow:hidden;max-width:680px;width:90%;
+  border:1px solid var(--border);
+}
+.lb-image{height:380px;display:flex;align-items:center;justify-content:center;font-size:5rem;}
+.lb-caption{padding:14px 22px;font-size:.84rem;color:rgba(245,236,215,.5);}
+.lb-close{
+  position:absolute;top:12px;right:14px;z-index:2;
+  background:rgba(0,0,0,.5);border:none;color:var(--cream);
+  font-size:1.4rem;width:34px;height:34px;border-radius:50%;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:background .2s;
+}
+.lb-close:hover{background:rgba(201,169,110,.5);}
+
+/* ══ CONTACT ══ */
+.contact-section{padding:56px;}
+.contact-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:56px;margin-bottom:56px;}
+.contact-info h2{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:400;margin-bottom:28px;}
+.contact-items{display:flex;flex-direction:column;gap:22px;margin-bottom:32px;}
+.contact-item{display:flex;gap:14px;align-items:flex-start;}
+.contact-icon{font-size:1.3rem;flex-shrink:0;margin-top:2px;}
+.contact-item strong{display:block;color:var(--gold);font-size:.78rem;margin-bottom:4px;}
+.contact-item p{font-size:.82rem;line-height:1.65;margin:0;}
+.social{display:flex;gap:9px;flex-wrap:wrap;}
+.social-btn{
+  padding:9px 16px;border-radius:50px;
+  border:1.5px solid var(--border);font-size:.8rem;
+  color:rgba(245,236,215,.55);cursor:pointer;transition:all .22s;
+}
+.social-btn:hover{border-color:var(--gold);color:var(--gold);}
+.contact-form-wrap h2{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:400;margin-bottom:24px;}
+.form{display:flex;flex-direction:column;gap:18px;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+.form-group{display:flex;flex-direction:column;gap:7px;}
+.form-group label{font-size:.74rem;color:rgba(245,236,215,.42);letter-spacing:.08em;text-transform:uppercase;}
+.form-group input,.form-group select,.form-group textarea{
+  padding:12px 15px;border-radius:var(--r);
+  border:1.5px solid var(--border);background:var(--dark);
+  font-family:'DM Sans',sans-serif;font-size:.86rem;
+  color:var(--cream);outline:none;transition:border-color .2s;
+}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--gold);}
+.form-group textarea{resize:vertical;}
+.form-group select option{background:var(--dark);}
+
+.map-wrap{margin-bottom:52px;}
+.map-wrap svg{display:block;width:100%;border-radius:var(--r2);border:1px solid var(--border);}
+
+.booking-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px;}
+.booking-card{
+  text-align:center;padding:36px 24px;
+  background:var(--dark);border-radius:var(--r2);
+  border:1px solid var(--border);transition:all .3s;
+}
+.booking-card:hover{border-color:rgba(201,169,110,.28);transform:translateY(-4px);}
+.booking-card h3{font-family:'Cormorant Garamond',serif;font-size:1.25rem;margin-bottom:10px;}
+.booking-card p{font-size:.82rem;margin-bottom:22px;}
+
+/* ══ FOOTER ══ */
+.footer{background:#08040200;border-top:1px solid var(--border);padding:68px 56px 0;}
+.footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:44px;padding-bottom:52px;}
+.footer-logo{font-family:'Cormorant Garamond',serif;font-size:1.9rem;font-weight:600;color:var(--gold);letter-spacing:.07em;}
+.footer-brand p{color:rgba(245,236,215,.32);font-size:.83rem;margin:14px 0 22px;line-height:1.7;max-width:250px;}
+.footer-social{display:flex;gap:9px;}
+.footer-social a{
+  width:35px;height:35px;border-radius:50%;
+  border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--cream);font-size:.85rem;transition:all .22s;
+}
+.footer-social a:hover{border-color:var(--gold);background:rgba(201,169,110,.1);}
+.footer-nav h4{color:var(--cream);font-size:.76rem;font-family:'DM Sans',sans-serif;font-weight:500;letter-spacing:.1em;text-transform:uppercase;margin-bottom:18px;}
+.footer-nav a{display:block;color:rgba(245,236,215,.32);font-size:.82rem;margin-bottom:9px;transition:color .2s;cursor:pointer;}
+.footer-nav a:hover{color:var(--gold);}
+.footer-bottom{
+  border-top:1px solid var(--border);padding:22px 0;
+  display:flex;justify-content:space-between;
+  font-size:.76rem;color:rgba(245,236,215,.18);
+}
+
+/* ══ CART ══ */
+.cart-float{
+  position:fixed;bottom:28px;right:28px;z-index:900;
+  background:var(--gold);color:var(--black);border:none;
+  border-radius:50px;padding:13px 22px;
+  font-family:'DM Sans',sans-serif;font-weight:600;font-size:.87rem;
+  cursor:pointer;box-shadow:0 8px 32px rgba(201,169,110,.42);
+  transition:all .25s;display:flex;align-items:center;gap:8px;
+}
+.cart-float:hover{transform:translateY(-3px);box-shadow:0 12px 40px rgba(201,169,110,.5);}
+#cart-count{
+  background:var(--black);color:var(--gold);
+  width:20px;height:20px;border-radius:50%;
+  font-size:.72rem;display:inline-flex;
+  align-items:center;justify-content:center;font-weight:700;
+}
+
+#cart-panel{
+  position:fixed;right:-410px;top:0;bottom:0;width:390px;
+  background:#0e0804;border-left:1px solid var(--border);
+  z-index:2001;padding:22px;display:flex;flex-direction:column;
+  transition:right .35s ease;box-shadow:-8px 0 40px rgba(0,0,0,.6);
+}
+#cart-panel.open{right:0;}
+#cart-overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,.6);
+  z-index:2000;display:none;backdrop-filter:blur(4px);
+}
+#cart-overlay.open{display:block;}
+.cart-head{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-bottom:22px;padding-bottom:14px;border-bottom:1px solid var(--border);
+}
+.cart-head h3{font-family:'Cormorant Garamond',serif;font-size:1.45rem;}
+.cart-close{
+  background:none;border:1px solid var(--border);color:var(--cream);
+  width:34px;height:34px;border-radius:50%;font-size:1.1rem;
+  cursor:pointer;transition:all .2s;
+}
+.cart-close:hover{border-color:var(--gold);color:var(--gold);}
+#cart-list{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:14px;}
+.cart-empty{text-align:center;padding:40px 0;}
+.cart-empty span{font-size:2.8rem;display:block;margin-bottom:10px;}
+.cart-empty p{font-size:.85rem;color:rgba(245,236,215,.35);}
+.cart-item{
+  display:flex;align-items:center;gap:12px;
+  padding:13px;background:var(--dark);
+  border-radius:var(--r);border:1px solid var(--border);
+}
+.cart-item-info{flex:1;}
+.cart-item-info strong{display:block;color:var(--cream);font-size:.87rem;margin-bottom:3px;}
+.cart-item-info span{font-size:.79rem;color:var(--gold);}
+.cart-item-delete{
+  background:none;border:none;color:rgba(245,236,215,.28);
+  font-size:1.1rem;cursor:pointer;transition:color .2s;padding:4px;
+}
+.cart-item-delete:hover{color:#e74c3c;}
+.cart-footer{padding-top:18px;border-top:1px solid var(--border);}
+.cart-total-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;}
+.cart-total-row span{font-size:.87rem;color:rgba(245,236,215,.45);}
+.cart-total-row strong{font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:var(--gold);}
+
+/* ══ TOAST ══ */
+#toast{
+  position:fixed;bottom:96px;left:50%;
+  transform:translateX(-50%) translateY(16px);
+  background:var(--dark);border:1px solid var(--gold);
+  color:var(--cream);padding:12px 26px;border-radius:50px;
+  font-size:.86rem;font-weight:500;z-index:9997;
+  opacity:0;transition:all .35s;pointer-events:none;white-space:nowrap;
+}
+#toast.open{opacity:1;transform:translateX(-50%) translateY(0);}
+
+/* ══ REVEAL ══ */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .55s ease,transform .55s ease;}
+.rv.revealed{opacity:1;transform:translateY(0);}
+.rv:nth-child(2){transition-delay:.08s;}
+.rv:nth-child(3){transition-delay:.16s;}
+.rv:nth-child(4){transition-delay:.24s;}
+
+/* ══ RESPONSIVE ══ */
+@media(max-width:1200px){
+  .hero{grid-template-columns:1fr;padding:48px 40px;min-height:auto;padding-top:80px;}
+  .hero-visual{display:none;}
+  .hero-stats{grid-column:1;}
+  .bs-grid{grid-template-columns:1fr 1fr;}
+  .specialty-grid{grid-template-columns:repeat(2,1fr);}
+  .values-grid{grid-template-columns:repeat(2,1fr);}
+  .team-grid{grid-template-columns:repeat(2,1fr);}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+  .story-split{grid-template-columns:1fr;gap:40px;}
+}
+@media(max-width:900px){
+  .nav-links,.nav-btn,.lang-switch{display:none;}
+  .nav-burger{display:flex;margin-left:auto;}
+  #nav{padding:0 28px;}
+  .hero{padding:40px 28px;padding-top:80px;}
+  .timer-banner{flex-direction:column;padding:28px;text-align:center;gap:20px;}
+  .bestsellers,.reviews,.newsletter,.process{padding:64px 28px;}
+  .quick-info-grid{grid-template-columns:repeat(2,1fr);padding:0 28px;}
+  .quick-item{border-right:none;border-bottom:1px solid var(--border);}
+  .quick-item:nth-child(odd){border-right:1px solid var(--border);}
+  .quick-item:last-child,.quick-item:nth-last-child(2):not(:nth-child(odd)){border-bottom:none;}
+  .page-hero{padding:56px 28px;min-height:280px;}
+  .menu-section,.story-section,.gallery-section,.contact-section{padding:40px 28px;}
+  .values{margin:0 -28px;padding:60px 28px;}
+  .gallery-grid{grid-template-columns:repeat(2,1fr);}
+  .gallery-item.wide{grid-column:span 1;}
+  .contact-grid{grid-template-columns:1fr;}
+  .booking-grid{grid-template-columns:1fr;}
+  .footer{padding:44px 28px 0;}
+  .footer-grid{grid-template-columns:1fr;}
+  .footer-bottom{flex-direction:column;gap:6px;text-align:center;}
+  .process-steps{flex-direction:column;align-items:center;}
+  .process-arrow{transform:rotate(90deg);padding:6px 0;}
+  .bs-grid{grid-template-columns:1fr;}
+  .hero-stats{grid-template-columns:repeat(2,1fr);}
+  .stat-item:nth-child(2){border-right:none;}
+  .stat-item:nth-child(3){border-right:1px solid var(--border);}
+}
+@media(max-width:600px){
+  #nav{padding:0 18px;}
+  .hero,.bestsellers,.reviews,.newsletter,.process{padding-left:18px;padding-right:18px;}
+  .quick-info-grid{padding:0 18px;}
+  .page-hero{padding:44px 18px;}
+  .menu-section,.story-section,.gallery-section,.contact-section{padding:32px 18px;}
+  .values{margin:0 -18px;padding:52px 18px;}
+  .values-grid,.team-grid{grid-template-columns:1fr;}
+  .specialty-grid{grid-template-columns:1fr;}
+  .gallery-grid{grid-template-columns:1fr;}
+  .gallery-item.tall{grid-row:span 1;}
+  .footer{padding:36px 18px 0;}
+  .form-row{grid-template-columns:1fr;}
+  .review{flex:0 0 270px;}
+  #cart-panel{width:100%;right:-100%;}
+  .hero-stats{grid-template-columns:repeat(2,1fr);}
+  .newsletter-form{flex-direction:column;align-items:center;}
+  .newsletter-input{width:100%;max-width:300px;}
+}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader"><div class="loader-text">Wan<em>illa</em></div></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-logo" onclick="showPage('home')">Wan<em>illa</em></div>
+  <ul class="nav-links">
+    <li><span class="nav-link active" data-page="home" onclick="showPage('home')" data-i18n="nav.home">Home</span></li>
+    <li><span class="nav-link" data-page="menu" onclick="showPage('menu')" data-i18n="nav.menu">Menu</span></li>
+    <li><span class="nav-link" data-page="story" onclick="showPage('story')" data-i18n="nav.story">Our Story</span></li>
+    <li><span class="nav-link" data-page="gallery" onclick="showPage('gallery')" data-i18n="nav.gallery">Gallery</span></li>
+    <li><span class="nav-link" data-page="contact" onclick="showPage('contact')" data-i18n="nav.contact">Contact</span></li>
+  </ul>
+  <div class="lang-switch">
+    <button class="lang-btn" data-lang="en" onclick="setLanguage('en')">EN</button>
+    <button class="lang-btn" data-lang="ru" onclick="setLanguage('ru')">RU</button>
+    <button class="lang-btn" data-lang="uz" onclick="setLanguage('uz')">UZ</button>
+  </div>
+  <button class="nav-btn" onclick="showPage('menu')" data-i18n="nav.order">Order</button>
+  <button class="nav-burger" id="burger">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div id="mobile-menu">
+  <span class="mobile-link" onclick="showPage('home');closeMobileMenu()" data-i18n="nav.home">Home</span>
+  <span class="mobile-link" onclick="showPage('menu');closeMobileMenu()" data-i18n="nav.menu">Menu</span>
+  <span class="mobile-link" onclick="showPage('story');closeMobileMenu()" data-i18n="nav.story">Our Story</span>
+  <span class="mobile-link" onclick="showPage('gallery');closeMobileMenu()" data-i18n="nav.gallery">Gallery</span>
+  <span class="mobile-link" onclick="showPage('contact');closeMobileMenu()" data-i18n="nav.contact">Contact</span>
+  <div class="mobile-lang-switch">
+    <button class="lang-btn" data-lang="en" onclick="setLanguage('en')">EN</button>
+    <button class="lang-btn" data-lang="ru" onclick="setLanguage('ru')">RU</button>
+    <button class="lang-btn" data-lang="uz" onclick="setLanguage('uz')">UZ</button>
+  </div>
+</div>
+
+<!-- ═══════════════ HOME ═══════════════ -->
+<section class="page active" id="page-home">
+
+  <div class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-particles" id="particles"></div>
+
+    <div class="hero-text">
+      <span class="hero-label" data-i18n="hero.tagline">Tashkent · Specialty Coffee · 2018</span>
+      <h1 class="hero-title" data-i18n="hero.title">Every <em>cup</em><br/>tells a<br/>story</h1>
+      <p class="hero-desc" data-i18n="hero.desc">Hand-picked beans from Ethiopia, Colombia and Brazil. Freshly roasted every day. Every cup is the result of the years we've spent perfecting our craft.</p>
+      <div class="hero-buttons">
+        <button class="btn btn-gold" onclick="showPage('menu')" data-i18n="hero.btnMenu">View Menu</button>
+        <button class="btn btn-outline" onclick="showPage('story')" data-i18n="hero.btnStory">Our Story</button>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="coffee-circle"></div>
+      <div class="cup-wrap">
+        <div class="steam-wrap">
+          <div class="steam-line"></div>
+          <div class="steam-line"></div>
+          <div class="steam-line"></div>
+        </div>
+        <div style="position:relative;">
+          <div class="cup-body">
+            <div class="cup-liquid"></div>
+            <div class="cup-shine"></div>
+          </div>
+          <div class="cup-handle"></div>
+        </div>
+        <div class="cup-saucer"></div>
+        <div class="cup-shadow"></div>
+
+        <div class="floating-tag ft-1"><strong>+38</strong><span data-i18n="hero.tagOrigins">Origins</span></div>
+        <div class="floating-tag ft-2"><strong>SCA</strong><span data-i18n="hero.tagCert">Certified</span></div>
+        <div class="floating-tag ft-3"><strong data-i18n="hero.tagYearsNum">6 yrs</strong><span data-i18n="hero.tagYears">Experience</span></div>
+      </div>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat-item"><span class="stat-number" data-count="4800">0</span><p data-i18n="hero.statCustomers">Happy Customers</p></div>
+      <div class="stat-item"><span class="stat-number" data-count="38">0</span><p data-i18n="hero.statVarieties">Coffee Varieties</p></div>
+      <div class="stat-item"><span class="stat-number" data-count="12">0</span><p data-i18n="hero.statCountries">Countries</p></div>
+      <div class="stat-item"><span class="stat-number" data-count="6">0</span><p data-i18n="hero.statYears">Years of Experience</p></div>
+    </div>
+  </div>
+
+  <!-- Timer -->
+  <div class="timer-banner">
+    <div>
+      <span class="tb-label" data-i18n="timer.label">⚡ Today's Special Offer</span>
+      <h3 class="tb-title" data-i18n="timer.title">Second coffee is <em>free</em></h3>
+      <p class="tb-desc" data-i18n="timer.desc">Every day from 2 PM to 4 PM</p>
+    </div>
+    <div class="timer">
+      <div class="timer-block"><span class="num" id="timer-hours">00</span><small data-i18n="timer.hours">hrs</small></div>
+      <div class="timer-colon">:</div>
+      <div class="timer-block"><span class="num" id="timer-minutes">00</span><small data-i18n="timer.minutes">min</small></div>
+      <div class="timer-colon">:</div>
+      <div class="timer-block"><span class="num" id="timer-seconds">00</span><small data-i18n="timer.seconds">sec</small></div>
+    </div>
+    <button class="btn btn-gold" onclick="showPage('menu')" data-i18n="timer.btn">Order Now</button>
+  </div>
+
+  <!-- Bestsellers -->
+  <div class="bestsellers">
+    <div class="section-title">
+      <span class="section-label" data-i18n="best.label">Most Ordered</span>
+      <h2 data-i18n="best.title">Customer Favorites</h2>
+    </div>
+    <div class="bs-grid">
+      <div class="product-card large rv">
+        <div class="product-image bg1">
+          <span class="bestseller-badge" data-i18n="best.badge1">#1 Bestseller</span>
+          <div class="product-emoji">☕</div>
+        </div>
+        <div class="product-info">
+          <div class="product-top">
+            <div><h3 data-i18n="p.ethiopian.name">Ethiopian Pour Over</h3><p class="product-origin" data-i18n="p.ethiopian.origin">Yirgacheffe, Ethiopia</p></div>
+            <span class="product-price">35,000</span>
+          </div>
+          <p data-i18n="p.ethiopian.desc">Floral and fruity notes. Hints of peach, jasmine and lemon.</p>
+          <div class="product-tags"><span data-i18n="tag.floral">Floral</span><span data-i18n="tag.fruity">Fruity</span><span data-i18n="tag.bright">Bright</span></div>
+          <div class="product-buttons">
+            <button class="btn btn-gold btn-small" onclick="addToCart(this,i18n('p.ethiopian.name'),35000)" data-i18n="btn.addToCart">Add to Cart</button>
+            <button class="heart-btn" onclick="toggleHeart(this)">♡</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card rv">
+        <div class="product-image bg2"><div class="product-emoji">🥛</div></div>
+        <div class="product-info">
+          <div class="product-top"><div><h3 data-i18n="p.vanilla.name">Vanilla Latte</h3><p class="product-origin" data-i18n="p.vanilla.origin">Cappuccino base</p></div><span class="product-price">28,000</span></div>
+          <p data-i18n="p.vanilla.desc">Natural vanilla extract and silky milk foam.</p>
+          <div class="product-buttons">
+            <button class="btn btn-gold btn-small" onclick="addToCart(this,i18n('p.vanilla.name'),28000)" data-i18n="btn.addToCart">Add to Cart</button>
+            <button class="heart-btn" onclick="toggleHeart(this)">♡</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card rv">
+        <div class="product-image bg3"><div class="product-emoji">🧊</div></div>
+        <div class="product-info">
+          <div class="product-top"><div><h3 data-i18n="p.coldbrewtonic.name">Cold Brew Tonic</h3><p class="product-origin" data-i18n="p.coldbrewtonic.origin">Steeped 18 hours</p></div><span class="product-price">32,000</span></div>
+          <p data-i18n="p.coldbrewtonic.desc">Cold brew + tonic + lemon zest.</p>
+          <div class="product-buttons">
+            <button class="btn btn-gold btn-small" onclick="addToCart(this,i18n('p.coldbrewtonic.name'),32000)" data-i18n="btn.addToCart">Add to Cart</button>
+            <button class="heart-btn" onclick="toggleHeart(this)">♡</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card rv">
+        <div class="product-image bg4"><div class="product-emoji">☕</div></div>
+        <div class="product-info">
+          <div class="product-top"><div><h3 data-i18n="p.flatwhite.name">Flat White</h3><p class="product-origin" data-i18n="p.flatwhite.origin">Australian style</p></div><span class="product-price">27,000</span></div>
+          <p data-i18n="p.flatwhite.desc">Double espresso shot, micro-foamed milk.</p>
+          <div class="product-buttons">
+            <button class="btn btn-gold btn-small" onclick="addToCart(this,i18n('p.flatwhite.name'),27000)" data-i18n="btn.addToCart">Add to Cart</button>
+            <button class="heart-btn" onclick="toggleHeart(this)">♡</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="bs-footer">
+      <button class="btn btn-outline" onclick="showPage('menu')" data-i18n="best.viewAll">View Full Menu →</button>
+    </div>
+  </div>
+
+  <!-- Process -->
+  <div class="process">
+    <div class="section-title light">
+      <span class="section-label" data-i18n="process.label">Quality is No Secret</span>
+      <h2 data-i18n="process.title">From Bean to Cup</h2>
+    </div>
+    <div class="process-steps">
+      <div class="process-step rv">
+        <div class="process-number">01</div>
+        <span class="process-icon">🌿</span>
+        <h4 data-i18n="process.step1.title">Farmer Selection</h4>
+        <p data-i18n="process.step1.desc">Every year we visit farmers directly to select the finest beans.</p>
+      </div>
+      <div class="process-arrow">→</div>
+      <div class="process-step rv">
+        <div class="process-number">02</div>
+        <span class="process-icon">🔥</span>
+        <h4 data-i18n="process.step2.title">Small Batch Roasting</h4>
+        <p data-i18n="process.step2.desc">Each variety is roasted separately in small batches to its own profile.</p>
+      </div>
+      <div class="process-arrow">→</div>
+      <div class="process-step rv">
+        <div class="process-number">03</div>
+        <span class="process-icon">⚗️</span>
+        <h4 data-i18n="process.step3.title">Master Baristas</h4>
+        <p data-i18n="process.step3.desc">SCA-certified baristas trained for years across every brewing method.</p>
+      </div>
+      <div class="process-arrow">→</div>
+      <div class="process-step rv">
+        <div class="process-number">04</div>
+        <span class="process-icon">☕</span>
+        <h4 data-i18n="process.step4.title">To Your Table</h4>
+        <p data-i18n="process.step4.desc">Hot, at the right temperature, at just the right time, in your hands.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reviews -->
+  <div class="reviews">
+    <div class="section-title">
+      <span class="section-label" data-i18n="reviews.label">Customer Feedback</span>
+      <h2 data-i18n="reviews.title">What They Say</h2>
+    </div>
+    <div class="reviews-track">
+      <div class="reviews-scroll" id="reviews-scroll">
+        <div class="review"><div class="review-stars">★★★★★</div><p data-i18n="reviews.r1">"I had no idea Tashkent had coffee this good. The pour over is the best coffee I've ever had."</p><div class="review-author"><div class="review-avatar">A</div><div><span class="review-name">Aziz R.</span><span class="review-role" data-i18n="role.designer">Designer</span></div></div></div>
+        <div class="review featured"><div class="review-stars">★★★★★</div><p data-i18n="reviews.r2">"I start every morning here. The baristas call me by name — it feels like home."</p><div class="review-author"><div class="review-avatar">S</div><div><span class="review-name">Sarvinoz M.</span><span class="review-role" data-i18n="role.journalist">Journalist</span></div></div></div>
+        <div class="review"><div class="review-stars">★★★★★</div><p data-i18n="reviews.r3">"Cold Brew Tonic is summer's best invention. I come 2-3 times a week for it."</p><div class="review-author"><div class="review-avatar">J</div><div><span class="review-name">Jasur T.</span><span class="review-role" data-i18n="role.developer">Developer</span></div></div></div>
+        <div class="review"><div class="review-stars">★★★★★</div><p data-i18n="reviews.r4">"Nilufar's latte art is priceless. A new design in the cup every time — it's art now."</p><div class="review-author"><div class="review-avatar">M</div><div><span class="review-name">Mohira K.</span><span class="review-role" data-i18n="role.teacher">Teacher</span></div></div></div>
+        <div class="review"><div class="review-stars">★★★★★</div><p data-i18n="reviews.r5">"The best place for business meetings. Quality coffee, comfortable atmosphere."</p><div class="review-author"><div class="review-avatar">B</div><div><span class="review-name">Bobur X.</span><span class="review-role" data-i18n="role.entrepreneur">Entrepreneur</span></div></div></div>
+        <div class="review"><div class="review-stars">★★★★★</div><p data-i18n="reviews.r6">"I tried Ethiopian varieties here for the first time. I can't go to another coffee shop now."</p><div class="review-author"><div class="review-avatar">F</div><div><span class="review-name">Feruza N.</span><span class="review-role" data-i18n="role.architect">Architect</span></div></div></div>
+      </div>
+      <div class="review-buttons">
+        <button class="review-btn" id="review-prev">←</button>
+        <button class="review-btn" id="review-next">→</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Newsletter -->
+  <div class="newsletter">
+    <div class="newsletter-content">
+      <span class="section-label" data-i18n="newsletter.label">Special Offers</span>
+      <h2 data-i18n="newsletter.title">First order — <em data-i18n="newsletter.discount">15% off</em></h2>
+      <p data-i18n="newsletter.desc">Enter your email and get your discount code instantly</p>
+      <div class="newsletter-form">
+        <input type="email" class="newsletter-input" id="newsletter-email" data-i18n-placeholder="newsletter.placeholder" placeholder="email@address.com"/>
+        <button class="btn btn-gold" onclick="subscribe()" data-i18n="newsletter.btn">Get Discount</button>
+      </div>
+      <p class="newsletter-note" data-i18n="newsletter.note">No spam. Unsubscribe anytime.</p>
+    </div>
+  </div>
+
+  <!-- Quick info -->
+  <div class="quick-info">
+    <div class="quick-info-grid">
+      <div class="quick-item"><div class="quick-icon">📍</div><div><strong data-i18n="quick.addressLabel">Address</strong><p data-i18n="quick.address">Mirzo Ulugbek Street, 45<br/>Tashkent</p></div></div>
+      <div class="quick-item"><div class="quick-icon">🕐</div><div><strong data-i18n="quick.hoursLabel">Hours</strong><p data-i18n="quick.hours">Mon–Fri: 08:00–22:00<br/>Sat–Sun: 09:00–23:00</p></div></div>
+      <div class="quick-item"><div class="quick-icon">📞</div><div><strong data-i18n="quick.phoneLabel">Phone</strong><p>+998 71 234 56 78</p></div></div>
+      <div class="quick-item"><div class="quick-icon">🚗</div><div><strong data-i18n="quick.deliveryLabel">Delivery</strong><p data-i18n="quick.delivery">Across Tashkent<br/>in 45 minutes</p></div></div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ═══════════════ MENU ═══════════════ -->
+<section class="page" id="page-menu">
+  <div class="page-hero hero-menu-bg">
+    <div class="page-hero-content">
+      <div class="page-hero-label" data-i18n="menuPage.updated">2025 · Updated</div>
+      <h1 data-i18n="menuPage.title">Our <em>Menu</em></h1>
+      <p data-i18n="menuPage.desc">Every drink has its own story</p>
+    </div>
+  </div>
+  <div class="menu-section">
+    <div class="filter-wrap">
+      <button class="filter-btn active" data-filter="all" data-i18n="filter.all">All</button>
+      <button class="filter-btn" data-filter="espresso" data-i18n="filter.espresso">Espresso</button>
+      <button class="filter-btn" data-filter="cold" data-i18n="filter.cold">Cold Drinks</button>
+      <button class="filter-btn" data-filter="specialty" data-i18n="filter.specialty">Specialty</button>
+      <button class="filter-btn" data-filter="food" data-i18n="filter.food">Food</button>
+    </div>
+
+    <div class="menu-category" data-category="espresso">
+      <h2 class="category-title" data-i18n="cat.espresso">Espresso Based</h2>
+      <div class="h-scroll"><div class="h-track">
+        <div class="menu-card"><div class="card-icon">☕</div><div class="card-info"><div class="card-top"><h3 data-i18n="p.espresso.name">Espresso</h3><span class="card-price">18,000</span></div><p data-i18n="p.espresso.desc">25 ml pure espresso, strong and rich.</p><button class="card-btn" onclick="addToCart(this,i18n('p.espresso.name'),18000)" data-i18n="btn.add">+ Add</button></div></div>
+        <div class="menu-card"><div class="card-icon">🥛</div><div class="card-info"><div class="card-top"><h3 data-i18n="p.cappuccino.name">Cappuccino</h3><span class="card-price">25,000</span></div><p data-i18n="p.cappuccino.desc">Espresso, steamed milk and a foamy layer.</p><button class="card-btn" onclick="addToCart(this,i18n('p.cappuccino.name'),25000)" data-i18n="btn.add">+ Add</button></div></div>
+        <div class="menu-card"><div class="card-icon">☕</div><div class="card-info"><div class="card-top"><h3 data-i18n="p.latte.name">Latte</h3><span class="card-price">26,000</span></div><p data-i18n="p.latte.desc">Espresso with more steamed milk, light foam.</p><button class="card-btn" onclick="addToCart(this,i18n('p.latte.name'),26000)" data-i18n="btn.add">+ Add</button></div></div>
+        <div class="menu-card"><div class="card-icon">☕</div><div class="card-info"><div class="card-top"><h3 data-i18n="p.flatwhite.name">Flat White</h3><span class="card-price">27,000</span></div><p data-i18n="p.flatwhite.desc">Double espresso shot, micro-foamed milk.</p><button class="card-btn" onclick="addToCart(this,i18n('p.flatwhite.name'),27000)" data-i18n="btn.add">+ Add</button></div></div>
+        <div class="menu-card"><div class="card-icon">☕</div><div class="card-info"><div class="card-top"><h3 data-i18n="p.macchiato.name">Macchiato</h3><span class="card-price">22,000</span></div><p data-i18n="p.macchiato.desc">Espresso topped with a spoon of milk foam.</p><button class="card-btn" onclick="addToCart(this,i18n('p.macchiato.name'),22000)" data-i18n="btn.add">+ Add</button></div></div>
+        <div class="menu-card"><div class="card-icon">☕</div><div class="card-info"><div class="card-top"><h3 data-i18n="p.americano.name">Americano</h3><span class="card-price">20,000</span></div><p data-i18n="p.americano.desc">Espresso and hot water.</p><button class="card-btn" onclick="addToCart(this,i18n('p.americano.name'),20000)" data-i18n="btn.add">+ Add</button></div></div>
+        <div class="menu-card"><div class="card-icon">🍵</div><div class="card-info"><div class="card-top"><h3 data-i18n="p.cortado.name">Cortado</h3><span class="card-price">24,000</span></div><p data-i18n="p.cortado.desc">Equal parts espresso and warm milk.</p><button class="card-btn" onclick="addToCart(this,i18n('p.cortado.name'),24000)" data-i18n="btn.add">+ Add</button></div></div>
+      </div></div>
+    </div>
+
+    <div class="menu-category" data-category="specialty">
+      <h2 class="category-title" data-i18n="cat.specialty">Specialty</h2>
+      <div class="specialty-grid">
+        <div class="specialty-card rv"><span class="specialty-badge" data-i18n="best.badgeShort">Bestseller</span><div class="specialty-icon">🌸</div><div class="card-top"><h3 data-i18n="p.ethiopian.name">Ethiopian Pour Over</h3><span class="card-price">35,000</span></div><div class="specialty-tags"><span data-i18n="tag.floral">Floral</span><span data-i18n="tag.fruity">Fruity</span><span data-i18n="tag.bright">Bright</span></div><button class="card-btn" onclick="addToCart(this,i18n('p.ethiopian.name'),35000)" data-i18n="btn.add">+ Add</button></div>
+        <div class="specialty-card rv"><div class="specialty-icon">⚗️</div><div class="card-top"><h3 data-i18n="p.aeropress.name">AeroPress</h3><span class="card-price">30,000</span></div><div class="specialty-tags"><span data-i18n="tag.strong">Strong</span><span data-i18n="tag.smooth">Smooth</span></div><button class="card-btn" onclick="addToCart(this,i18n('p.aeropress.name'),30000)" data-i18n="btn.add">+ Add</button></div>
+        <div class="specialty-card rv"><div class="specialty-icon">✨</div><div class="card-top"><h3 data-i18n="p.signature.name">Signature Blend</h3><span class="card-price">32,000</span></div><div class="specialty-tags"><span data-i18n="tag.unique">Unique</span><span data-i18n="tag.complex">Complex</span></div><button class="card-btn" onclick="addToCart(this,i18n('p.signature.name'),32000)" data-i18n="btn.add">+ Add</button></div>
+        <div class="specialty-card rv"><div class="specialty-icon">🫖</div><div class="card-top"><h3 data-i18n="p.chemex.name">Chemex</h3><span class="card-price">33,000</span></div><div class="specialty-tags"><span data-i18n="tag.clean">Clean</span><span data-i18n="tag.bright">Bright</span></div><button class="card-btn" onclick="addToCart(this,i18n('p.chemex.name'),33000)" data-i18n="btn.add">+ Add</button></div>
+      </div>
+    </div>
+
+    <div class="menu-category" data-category="cold">
+      <h2 class="category-title" data-i18n="cat.cold">Cold Drinks</h2>
+      <div class="h-scroll"><div class="h-track">
+        <div class="menu-card"><div class="card-icon">🧊</div><div class="card-info"><div class="card-top"><h3 data-i18n="p.coldbrewclassic.name">Cold Brew Classic</h3><span class="card-price">28,000</span></div><p data-i18n="p.coldbrewclassic.desc">Steeped in cold water for 18 hours — smooth and strong.</p><button class="card-btn" onclick="addToCart(this,i18n('p.coldbrewclassic.name'),28000)" data-i18n="btn.add">+ Add</button></div></div>
+        <div class="menu-card"><div class="card-icon">🫧</div><div class="card-info"><div class="card-top"><h3 data-i18n="p.coldbrewtonic.name">Cold Brew Tonic</h3><span class="card-price">32,000</span></div><p data-i18n="p.coldbrewtonic.desc">Cold brew + tonic + lemon zest.</p><button class="card-btn" onclick="addToCart(this,i18n('p.coldbrewtonic.name'),32000)" data-i18n="btn.add">+ Add</button></div></div>
+        <div class="menu-card"><div class="card-icon">🍵</div><div class="card-info"><div class="card-top"><h3 data-i18n="p.icedmatcha.name">Iced Matcha</h3><span class="card-price">30,000</span></div><p data-i18n="p.icedmatcha.desc">Japanese matcha with iced milk.</p><button class="card-btn" onclick="addToCart(this,i18n('p.icedmatcha.name'),30000)" data-i18n="btn.add">+ Add</button></div></div>
+        <div class="menu-card"><div class="card-icon">🥤</div><div class="card-info"><div class="card-top"><h3 data-i18n="p.frappe.name">Espresso Frappe</h3><span class="card-price">29,000</span></div><p data-i18n="p.frappe.desc">Frozen espresso shake.</p><button class="card-btn" onclick="addToCart(this,i18n('p.frappe.name'),29000)" data-i18n="btn.add">+ Add</button></div></div>
+      </div></div>
+    </div>
+
+    <div class="menu-category" data-category="food">
+      <h2 class="category-title" data-i18n="cat.food">Food</h2>
+      <div class="h-scroll"><div class="h-track">
+        <div class="menu-card"><div class="card-icon">🥐</div><div class="card-info"><div class="card-top"><h3 data-i18n="p.croissant.name">Croissant</h3><span class="card-price">18,000</span></div><p data-i18n="p.croissant.desc">French style, freshly baked every day.</p><button class="card-btn" onclick="addToCart(this,i18n('p.croissant.name'),18000)" data-i18n="btn.add">+ Add</button></div></div>
+        <div class="menu-card"><div class="card-icon">🍰</div><div class="card-info"><div class="card-top"><h3 data-i18n="p.cheesecake.name">Coffee Cheesecake</h3><span class="card-price">35,000</span></div><p data-i18n="p.cheesecake.desc">Made with espresso and cream cheese.</p><button class="card-btn" onclick="addToCart(this,i18n('p.cheesecake.name'),35000)" data-i18n="btn.add">+ Add</button></div></div>
+        <div class="menu-card"><div class="card-icon">🥑</div><div class="card-info"><div class="card-top"><h3 data-i18n="p.avotoast.name">Avocado Toast</h3><span class="card-price">45,000</span></div><p data-i18n="p.avotoast.desc">Artisan bread, avocado, egg, chili.</p><button class="card-btn" onclick="addToCart(this,i18n('p.avotoast.name'),45000)" data-i18n="btn.add">+ Add</button></div></div>
+        <div class="menu-card"><div class="card-icon">🍮</div><div class="card-info"><div class="card-top"><h3 data-i18n="p.tiramisu.name">Tiramisu</h3><span class="card-price">40,000</span></div><p data-i18n="p.tiramisu.desc">Classic Italian tiramisu.</p><button class="card-btn" onclick="addToCart(this,i18n('p.tiramisu.name'),40000)" data-i18n="btn.add">+ Add</button></div></div>
+        <div class="menu-card"><div class="card-icon">🥪</div><div class="card-info"><div class="card-top"><h3 data-i18n="p.sandwich.name">Chicken Sandwich</h3><span class="card-price">48,000</span></div><p data-i18n="p.sandwich.desc">Chicken, egg, lettuce, special sauce.</p><button class="card-btn" onclick="addToCart(this,i18n('p.sandwich.name'),48000)" data-i18n="btn.add">+ Add</button></div></div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ STORY ═══════════════ -->
+<section class="page" id="page-story">
+  <div class="page-hero hero-story-bg">
+    <div class="page-hero-content">
+      <div class="page-hero-label" data-i18n="storyPage.years">2018 — Present</div>
+      <h1 data-i18n="storyPage.title">One <em>cup</em> changed everything</h1>
+    </div>
+  </div>
+  <div class="story-section">
+    <div class="story-split">
+      <div class="story-text">
+        <span class="section-label" data-i18n="storyPage.originLabel">Where We Come From</span>
+        <h2 data-i18n="storyPage.originTitle">From Ethiopia to Tashkent</h2>
+        <p data-i18n="storyPage.p1">Murod Karimov first tasted true specialty coffee on a trip to Ethiopia in 2018. That day changed his life.</p>
+        <p data-i18n="storyPage.p2">Back in Tashkent, he opened Wanilla — on a mission to bring specialty coffee culture to Central Asia.</p>
+        <p data-i18n="storyPage.p3">Today the team has 12 people, imports 15 tons a year, and hosts 50+ tasting events.</p>
+        <button class="btn btn-gold" onclick="showPage('contact')" style="margin-top:16px;" data-i18n="storyPage.visitBtn">Come Visit Us</button>
+      </div>
+      <div>
+        <div class="story-visual">
+          <div class="story-image">
+            <div class="story-image-inner">
+              <div class="story-sky"></div>
+              <div class="story-mountains"></div>
+              <div class="story-hill"></div>
+              <div class="story-trees"><div class="story-tree"></div><div class="story-tree"></div><div class="story-tree"></div></div>
+              <div class="story-person"></div>
+            </div>
+          </div>
+          <p class="story-caption" data-i18n="storyPage.caption">Ethiopia, Yirgacheffe · 2018</p>
+        </div>
+        <div class="story-stats">
+          <div class="story-stat"><strong>12+</strong><span data-i18n="storyPage.statTeam">Team Members</span></div>
+          <div class="story-stat"><strong data-i18n="storyPage.statImportNum">15 t</strong><span data-i18n="storyPage.statImport">Yearly Import</span></div>
+          <div class="story-stat"><strong>50+</strong><span data-i18n="storyPage.statEvents">Events per Year</span></div>
+          <div class="story-stat"><strong>4</strong><span data-i18n="storyPage.statAwards">Awards</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="values">
+      <div class="section-title light"><span class="section-label" data-i18n="values.label">Why Choose Us?</span><h2 data-i18n="values.title">Our Values</h2></div>
+      <div class="values-grid">
+        <div class="value-card rv"><div class="value-icon">🌍</div><h3 data-i18n="values.v1.title">Sustainability</h3><p data-i18n="values.v1.desc">Direct agreements with farmers. Fair Trade principles.</p></div>
+        <div class="value-card rv"><div class="value-icon">🔬</div><h3 data-i18n="values.v2.title">Quality Control</h3><p data-i18n="values.v2.desc">Every batch checked by a Q-Grader. Nothing under 80 points.</p></div>
+        <div class="value-card rv"><div class="value-icon">📚</div><h3 data-i18n="values.v3.title">Education</h3><p data-i18n="values.v3.desc">Free cupping sessions every month. Coffee knowledge for everyone.</p></div>
+        <div class="value-card rv"><div class="value-icon">❤️</div><h3 data-i18n="values.v4.title">Community</h3><p data-i18n="values.v4.desc">SCA-certified baristas. Their growth is our mission.</p></div>
+      </div>
+    </div>
+
+    <div class="section-title" style="margin-top:72px;"><span class="section-label" data-i18n="team.label">Behind Your Cup</span><h2 data-i18n="team.title">Meet the Team</h2></div>
+    <div class="team-grid">
+      <div class="team-card rv"><div class="team-avatar ta1">M</div><h3>Murod Karimov</h3><span class="team-role" data-i18n="team.m1.role">Founder & Head Roaster</span><p data-i18n="team.m1.desc">SCA Professional. Visits farmers directly three times a year.</p></div>
+      <div class="team-card rv"><div class="team-avatar ta2">N</div><h3>Nilufar Yusupova</h3><span class="team-role" data-i18n="team.m2.role">Head Barista</span><p data-i18n="team.m2.desc">Central Asian Latte Art champion. WBC participant.</p></div>
+      <div class="team-card rv"><div class="team-avatar ta3">B</div><h3>Bobur Xasanov</h3><span class="team-role" data-i18n="team.m3.role">Coffee Educator</span><p data-i18n="team.m3.desc">Q-Grader certified. Leads tastings and workshops.</p></div>
+      <div class="team-card rv"><div class="team-avatar ta4">Z</div><h3>Zulfiya Saidova</h3><span class="team-role" data-i18n="team.m4.role">Pastry Chef</span><p data-i18n="team.m4.desc">Trained in Paris. Creates dishes that pair perfectly with coffee.</p></div>
+    </div>
+
+    <div class="awards-section">
+      <div class="section-title" style="margin-top:64px;"><span class="section-label" data-i18n="awards.label">Recognition</span><h2 data-i18n="awards.title">Awards</h2></div>
+      <div class="awards-list">
+        <div class="award-item"><span class="award-year">2024</span><div><strong data-i18n="awards.a1.title">Best Specialty Coffee in Tashkent</strong><p data-i18n="awards.a1.desc">Central Asia Food & Beverage Awards</p></div></div>
+        <div class="award-item"><span class="award-year">2023</span><div><strong data-i18n="awards.a2.title">Top 10 Coffee Shop in Central Asia</strong><p data-i18n="awards.a2.desc">Coffee Intelligence Rating</p></div></div>
+        <div class="award-item"><span class="award-year">2022</span><div><strong data-i18n="awards.a3.title">SCA Member of the Year</strong><p data-i18n="awards.a3.desc">Specialty Coffee Association</p></div></div>
+        <div class="award-item"><span class="award-year">2021</span><div><strong data-i18n="awards.a4.title">Best New Roastery</strong><p data-i18n="awards.a4.desc">Uzbekistan Business Awards</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ GALLERY ═══════════════ -->
+<section class="page" id="page-gallery">
+  <div class="page-hero hero-gallery-bg">
+    <div class="page-hero-content">
+      <div class="page-hero-label" data-i18n="galleryPage.label">Our World</div>
+      <h1 data-i18n="galleryPage.title">Gallery</h1>
+    </div>
+  </div>
+  <div class="gallery-section">
+    <div class="gallery-tabs">
+      <button class="gallery-tab active" data-gallery-type="all" data-i18n="filter.all">All</button>
+      <button class="gallery-tab" data-gallery-type="drinks" data-i18n="gallery.drinks">Drinks</button>
+      <button class="gallery-tab" data-gallery-type="interior" data-i18n="gallery.interior">Interior</button>
+      <button class="gallery-tab" data-gallery-type="events" data-i18n="gallery.events">Events</button>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item tall" data-gallery-type="interior"><div class="gallery-image gc1">🏠</div><div class="gallery-overlay"><span data-i18n="gallery.g1">Main Hall</span></div></div>
+      <div class="gallery-item" data-gallery-type="drinks"><div class="gallery-image gc2">☕</div><div class="gallery-overlay"><span data-i18n="gallery.g2">Pour Over Session</span></div></div>
+      <div class="gallery-item" data-gallery-type="drinks"><div class="gallery-image gc3">♥</div><div class="gallery-overlay"><span data-i18n="gallery.g3">Latte Art</span></div></div>
+      <div class="gallery-item wide" data-gallery-type="events"><div class="gallery-image gc4">🫖</div><div class="gallery-overlay"><span data-i18n="gallery.g4">Cupping Event</span></div></div>
+      <div class="gallery-item" data-gallery-type="interior"><div class="gallery-image gc5">⚗️</div><div class="gallery-overlay"><span data-i18n="gallery.g5">Bar Area</span></div></div>
+      <div class="gallery-item tall" data-gallery-type="drinks"><div class="gallery-image gc6">🧊</div><div class="gallery-overlay"><span data-i18n="gallery.g6">Cold Brew</span></div></div>
+      <div class="gallery-item" data-gallery-type="events"><div class="gallery-image gc7">📚</div><div class="gallery-overlay"><span data-i18n="gallery.g7">Workshop 2024</span></div></div>
+      <div class="gallery-item" data-gallery-type="interior"><div class="gallery-image gc8">🌿</div><div class="gallery-overlay"><span data-i18n="gallery.g8">Terrace</span></div></div>
+      <div class="gallery-item wide" data-gallery-type="drinks"><div class="gallery-image gc9">✨</div><div class="gallery-overlay"><span data-i18n="gallery.g9">Espresso Bar</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Lightbox -->
+<div id="lightbox">
+  <div class="lb-bg" onclick="closeLightbox()"></div>
+  <div class="lb-box">
+    <button class="lb-close" onclick="closeLightbox()">×</button>
+    <div class="lb-image" id="lb-image"></div>
+    <p class="lb-caption" id="lb-caption"></p>
+  </div>
+</div>
+
+<!-- ═══════════════ CONTACT ═══════════════ -->
+<section class="page" id="page-contact">
+  <div class="page-hero hero-contact-bg">
+    <div class="page-hero-content">
+      <div class="page-hero-label" data-i18n="contactPage.label">Get in Touch</div>
+      <h1 data-i18n="contactPage.title">Get in <em>Touch</em></h1>
+    </div>
+  </div>
+  <div class="contact-section">
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h2 data-i18n="contactPage.findUs">Find Us</h2>
+        <div class="contact-items">
+          <div class="contact-item"><div class="contact-icon">📍</div><div><strong data-i18n="quick.addressLabel">Address</strong><p data-i18n="contactPage.address">Mirzo Ulugbek Street, 45<br/>Tashkent, Uzbekistan</p></div></div>
+          <div class="contact-item"><div class="contact-icon">🕐</div><div><strong data-i18n="quick.hoursLabel">Hours</strong><p data-i18n="quick.hours">Mon–Fri: 08:00–22:00<br/>Sat–Sun: 09:00–23:00</p></div></div>
+          <div class="contact-item"><div class="contact-icon">📞</div><div><strong data-i18n="quick.phoneLabel">Phone</strong><p>+998 71 234 56 78</p></div></div>
+          <div class="contact-item"><div class="contact-icon">✉️</div><div><strong data-i18n="contactPage.emailLabel">Email</strong><p>hello@wanilla.uz</p></div></div>
+        </div>
+        <div class="social">
+          <a class="social-btn">📸 Instagram</a>
+          <a class="social-btn">✈️ Telegram</a>
+          <a class="social-btn">▶️ YouTube</a>
+        </div>
+      </div>
+      <div class="contact-form-wrap">
+        <h2 data-i18n="contactPage.sendMsg">Send a Message</h2>
+        <div class="form" id="contact-form">
+          <div class="form-row">
+            <div class="form-group"><label data-i18n="form.name">Name</label><input type="text" data-i18n-placeholder="form.namePh" placeholder="Your name"/></div>
+            <div class="form-group"><label data-i18n="form.phone">Phone</label><input type="tel" placeholder="+998 90 000 00 00"/></div>
+          </div>
+          <div class="form-group"><label data-i18n="form.email">Email</label><input type="email" data-i18n-placeholder="form.emailPh" placeholder="email@address.com"/></div>
+          <div class="form-group"><label data-i18n="form.subject">Subject</label>
+            <select>
+              <option data-i18n="form.opt1">Table Reservation</option>
+              <option data-i18n="form.opt2">Corporate Order</option>
+              <option data-i18n="form.opt3">Workshop</option>
+              <option data-i18n="form.opt4">Other Question</option>
+            </select>
+          </div>
+          <div class="form-group"><label data-i18n="form.message">Message</label><textarea rows="5" data-i18n-placeholder="form.messagePh" placeholder="Write your message..."></textarea></div>
+          <button class="btn btn-gold btn-full" onclick="submitForm()" data-i18n="form.submit">Send →</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="map-wrap">
+      <svg viewBox="0 0 900 260" xmlns="http://www.w3.org/2000/svg">
+        <rect width="900" height="260" fill="#1a0f07"/>
+        <line x1="0" y1="130" x2="900" y2="130" stroke="#2a1800" stroke-width="28"/>
+        <line x1="450" y1="0" x2="450" y2="260" stroke="#2a1800" stroke-width="20"/>
+        <line x1="0" y1="65" x2="900" y2="65" stroke="#221208" stroke-width="12"/>
+        <line x1="225" y1="0" x2="225" y2="260" stroke="#221208" stroke-width="12"/>
+        <line x1="675" y1="0" x2="675" y2="260" stroke="#221208" stroke-width="12"/>
+        <rect x="75" y="18" width="90" height="40" rx="6" fill="#221208"/>
+        <rect x="270" y="85" width="75" height="36" rx="6" fill="#221208"/>
+        <rect x="495" y="36" width="100" height="50" rx="6" fill="#221208"/>
+        <rect x="695" y="162" width="78" height="42" rx="6" fill="#221208"/>
+        <circle cx="450" cy="130" r="18" fill="#c9a96e"/>
+        <polygon points="450,107 435,142 465,142" fill="#1a0f07"/>
+        <circle cx="450" cy="124" r="5" fill="#f5ecd7"/>
+        <rect x="362" y="145" width="176" height="24" rx="12" fill="#1a0f07" stroke="#c9a96e" stroke-width="1"/>
+        <text x="450" y="161" text-anchor="middle" fill="#c9a96e" font-size="10" font-family="sans-serif">Wanilla Coffee House</text>
+      </svg>
+    </div>
+
+    <div>
+      <div class="section-title"><span class="section-label" data-i18n="booking.label">Corporate</span><h2 data-i18n="booking.title">For Large Groups</h2></div>
+      <div class="booking-grid">
+        <div class="booking-card rv"><h3 data-i18n="booking.b1.title">🎉 Events</h3><p data-i18n="booking.b1.desc">Book a hall for 10–50 people</p><button class="btn btn-dark" data-i18n="booking.b1.btn">Book Now</button></div>
+        <div class="booking-card rv"><h3 data-i18n="booking.b2.title">☕ Coffee Course</h3><p data-i18n="booking.b2.desc">2-hour session with a barista</p><button class="btn btn-dark" data-i18n="booking.b2.btn">Sign Up</button></div>
+        <div class="booking-card rv"><h3 data-i18n="booking.b3.title">🏢 Office Coffee</h3><p data-i18n="booking.b3.desc">Freshly roasted delivery every day</p><button class="btn btn-dark" data-i18n="booking.b3.btn">Get a Contract</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="footer-logo">Wan<em style="font-style:normal;color:var(--gold2);">illa</em></div>
+      <p data-i18n="footer.mission">We work to bring specialty coffee culture to Uzbekistan.</p>
+      <div class="footer-social">
+        <a>📸</a><a>✈️</a><a>▶️</a>
+      </div>
+    </div>
+    <div class="footer-nav"><h4 data-i18n="footer.pages">Pages</h4><a onclick="showPage('home')" data-i18n="nav.home">Home</a><a onclick="showPage('menu')" data-i18n="nav.menu">Menu</a><a onclick="showPage('story')" data-i18n="nav.story">Our Story</a><a onclick="showPage('gallery')" data-i18n="nav.gallery">Gallery</a><a onclick="showPage('contact')" data-i18n="nav.contact">Contact</a></div>
+    <div class="footer-nav"><h4 data-i18n="footer.services">Services</h4><a data-i18n="footer.s1">Table Reservation</a><a data-i18n="footer.s2">Coffee Workshop</a><a data-i18n="footer.s3">Office Coffee</a><a data-i18n="footer.s4">Delivery</a><a data-i18n="footer.s5">Gift Card</a></div>
+    <div class="footer-nav"><h4 data-i18n="footer.contact">Contact</h4><a>Instagram</a><a>Telegram</a><a>YouTube</a><a href="tel:+998712345678">+998 71 234 56 78</a><a href="mailto:hello@wanilla.uz">hello@wanilla.uz</a></div>
+  </div>
+  <div class="footer-bottom">
+    <span data-i18n="footer.copyright">© 2025 Wanilla Coffee House. All rights reserved.</span>
+    <span data-i18n="footer.madeWith">Made with love in Tashkent ☕</span>
+  </div>
+</footer>
+
+<!-- CART -->
+<button class="cart-float" onclick="openCart()">🛒 <span id="cart-count">0</span></button>
+<div id="cart-overlay" onclick="closeCart()"></div>
+<div id="cart-panel">
+  <div class="cart-head">
+    <h3 data-i18n="cart.title">Cart</h3>
+    <button class="cart-close" onclick="closeCart()">×</button>
+  </div>
+  <div id="cart-list"></div>
+  <div class="cart-footer">
+    <div class="cart-total-row"><span data-i18n="cart.total">Total:</span><strong id="cart-total">0 UZS</strong></div>
+    <button class="btn btn-gold btn-full" onclick="placeOrder()" data-i18n="cart.checkout">Place Order →</button>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+// ══════════════════════════════════════════
+//  WANILLA COFFEE — JAVASCRIPT
+// ══════════════════════════════════════════
+
+// ── TRANSLATIONS ──
+const translations = {
+  en: {
+    "nav.home":"Home","nav.menu":"Menu","nav.story":"Our Story","nav.gallery":"Gallery","nav.contact":"Contact","nav.order":"Order",
+    "hero.tagline":"Tashkent · Specialty Coffee · 2018",
+    "hero.title":"Every <em>cup</em><br/>tells a<br/>story",
+    "hero.desc":"Hand-picked beans from Ethiopia, Colombia and Brazil. Freshly roasted every day. Every cup is the result of the years we've spent perfecting our craft.",
+    "hero.btnMenu":"View Menu","hero.btnStory":"Our Story",
+    "hero.tagOrigins":"Origins","hero.tagCert":"Certified","hero.tagYearsNum":"6 yrs","hero.tagYears":"Experience",
+    "hero.statCustomers":"Happy Customers","hero.statVarieties":"Coffee Varieties","hero.statCountries":"Countries","hero.statYears":"Years of Experience",
+    "timer.label":"⚡ Today's Special Offer","timer.title":"Second coffee is <em>free</em>","timer.desc":"Every day from 2 PM to 4 PM",
+    "timer.hours":"hrs","timer.minutes":"min","timer.seconds":"sec","timer.btn":"Order Now",
+    "best.label":"Most Ordered","best.title":"Customer Favorites","best.badge1":"#1 Bestseller","best.badgeShort":"Bestseller","best.viewAll":"View Full Menu →",
+    "process.label":"Quality is No Secret","process.title":"From Bean to Cup",
+    "process.step1.title":"Farmer Selection","process.step1.desc":"Every year we visit farmers directly to select the finest beans.",
+    "process.step2.title":"Small Batch Roasting","process.step2.desc":"Each variety is roasted separately in small batches to its own profile.",
+    "process.step3.title":"Master Baristas","process.step3.desc":"SCA-certified baristas trained for years across every brewing method.",
+    "process.step4.title":"To Your Table","process.step4.desc":"Hot, at the right temperature, at just the right time, in your hands.",
+    "reviews.label":"Customer Feedback","reviews.title":"What They Say",
+    "reviews.r1":"\"I had no idea Tashkent had coffee this good. The pour over is the best coffee I've ever had.\"",
+    "reviews.r2":"\"I start every morning here. The baristas call me by name — it feels like home.\"",
+    "reviews.r3":"\"Cold Brew Tonic is summer's best invention. I come 2-3 times a week for it.\"",
+    "reviews.r4":"\"Nilufar's latte art is priceless. A new design in the cup every time — it's art now.\"",
+    "reviews.r5":"\"The best place for business meetings. Quality coffee, comfortable atmosphere.\"",
+    "reviews.r6":"\"I tried Ethiopian varieties here for the first time. I can't go to another coffee shop now.\"",
+    "role.designer":"Designer","role.journalist":"Journalist","role.developer":"Developer","role.teacher":"Teacher","role.entrepreneur":"Entrepreneur","role.architect":"Architect",
+    "newsletter.label":"Special Offers","newsletter.title":"First order — ","newsletter.discount":"15% off",
+    "newsletter.desc":"Enter your email and get your discount code instantly","newsletter.placeholder":"email@address.com",
+    "newsletter.btn":"Get Discount","newsletter.note":"No spam. Unsubscribe anytime.",
+    "quick.addressLabel":"Address","quick.address":"Mirzo Ulugbek Street, 45<br/>Tashkent",
+    "quick.hoursLabel":"Hours","quick.hours":"Mon–Fri: 08:00–22:00<br/>Sat–Sun: 09:00–23:00",
+    "quick.phoneLabel":"Phone","quick.deliveryLabel":"Delivery","quick.delivery":"Across Tashkent<br/>in 45 minutes",
+    "menuPage.updated":"2025 · Updated","menuPage.title":"Our <em>Menu</em>","menuPage.desc":"Every drink has its own story",
+    "filter.all":"All","filter.espresso":"Espresso","filter.cold":"Cold Drinks","filter.specialty":"Specialty","filter.food":"Food",
+    "cat.espresso":"Espresso Based","cat.specialty":"Specialty","cat.cold":"Cold Drinks","cat.food":"Food",
+    "btn.add":"+ Add","btn.addToCart":"Add to Cart",
+    "tag.floral":"Floral","tag.fruity":"Fruity","tag.bright":"Bright","tag.strong":"Strong","tag.smooth":"Smooth","tag.unique":"Unique","tag.complex":"Complex","tag.clean":"Clean",
+    "p.ethiopian.name":"Ethiopian Pour Over","p.ethiopian.origin":"Yirgacheffe, Ethiopia","p.ethiopian.desc":"Floral and fruity notes. Hints of peach, jasmine and lemon.",
+    "p.vanilla.name":"Vanilla Latte","p.vanilla.origin":"Cappuccino base","p.vanilla.desc":"Natural vanilla extract and silky milk foam.",
+    "p.coldbrewtonic.name":"Cold Brew Tonic","p.coldbrewtonic.origin":"Steeped 18 hours","p.coldbrewtonic.desc":"Cold brew + tonic + lemon zest.",
+    "p.flatwhite.name":"Flat White","p.flatwhite.origin":"Australian style","p.flatwhite.desc":"Double espresso shot, micro-foamed milk.",
+    "p.espresso.name":"Espresso","p.espresso.desc":"25 ml pure espresso, strong and rich.",
+    "p.cappuccino.name":"Cappuccino","p.cappuccino.desc":"Espresso, steamed milk and a foamy layer.",
+    "p.latte.name":"Latte","p.latte.desc":"Espresso with more steamed milk, light foam.",
+    "p.macchiato.name":"Macchiato","p.macchiato.desc":"Espresso topped with a spoon of milk foam.",
+    "p.americano.name":"Americano","p.americano.desc":"Espresso and hot water.",
+    "p.cortado.name":"Cortado","p.cortado.desc":"Equal parts espresso and warm milk.",
+    "p.aeropress.name":"AeroPress","p.signature.name":"Signature Blend","p.chemex.name":"Chemex",
+    "p.coldbrewclassic.name":"Cold Brew Classic","p.coldbrewclassic.desc":"Steeped in cold water for 18 hours — smooth and strong.",
+    "p.icedmatcha.name":"Iced Matcha","p.icedmatcha.desc":"Japanese matcha with iced milk.",
+    "p.frappe.name":"Espresso Frappe","p.frappe.desc":"Frozen espresso shake.",
+    "p.croissant.name":"Croissant","p.croissant.desc":"French style, freshly baked every day.",
+    "p.cheesecake.name":"Coffee Cheesecake","p.cheesecake.desc":"Made with espresso and cream cheese.",
+    "p.avotoast.name":"Avocado Toast","p.avotoast.desc":"Artisan bread, avocado, egg, chili.",
+    "p.tiramisu.name":"Tiramisu","p.tiramisu.desc":"Classic Italian tiramisu.",
+    "p.sandwich.name":"Chicken Sandwich","p.sandwich.desc":"Chicken, egg, lettuce, special sauce.",
+    "storyPage.years":"2018 — Present","storyPage.title":"One <em>cup</em> changed everything",
+    "storyPage.originLabel":"Where We Come From","storyPage.originTitle":"From Ethiopia to Tashkent",
+    "storyPage.p1":"Murod Karimov first tasted true specialty coffee on a trip to Ethiopia in 2018. That day changed his life.",
+    "storyPage.p2":"Back in Tashkent, he opened Wanilla — on a mission to bring specialty coffee culture to Central Asia.",
+    "storyPage.p3":"Today the team has 12 people, imports 15 tons a year, and hosts 50+ tasting events.",
+    "storyPage.visitBtn":"Come Visit Us","storyPage.caption":"Ethiopia, Yirgacheffe · 2018",
+    "storyPage.statTeam":"Team Members","storyPage.statImportNum":"15 t","storyPage.statImport":"Yearly Import","storyPage.statEvents":"Events per Year","storyPage.statAwards":"Awards",
+    "values.label":"Why Choose Us?","values.title":"Our Values",
+    "values.v1.title":"Sustainability","values.v1.desc":"Direct agreements with farmers. Fair Trade principles.",
+    "values.v2.title":"Quality Control","values.v2.desc":"Every batch checked by a Q-Grader. Nothing under 80 points.",
+    "values.v3.title":"Education","values.v3.desc":"Free cupping sessions every month. Coffee knowledge for everyone.",
+    "values.v4.title":"Community","values.v4.desc":"SCA-certified baristas. Their growth is our mission.",
+    "team.label":"Behind Your Cup","team.title":"Meet the Team",
+    "team.m1.role":"Founder & Head Roaster","team.m1.desc":"SCA Professional. Visits farmers directly three times a year.",
+    "team.m2.role":"Head Barista","team.m2.desc":"Central Asian Latte Art champion. WBC participant.",
+    "team.m3.role":"Coffee Educator","team.m3.desc":"Q-Grader certified. Leads tastings and workshops.",
+    "team.m4.role":"Pastry Chef","team.m4.desc":"Trained in Paris. Creates dishes that pair perfectly with coffee.",
+    "awards.label":"Recognition","awards.title":"Awards",
+    "awards.a1.title":"Best Specialty Coffee in Tashkent","awards.a1.desc":"Central Asia Food & Beverage Awards",
+    "awards.a2.title":"Top 10 Coffee Shop in Central Asia","awards.a2.desc":"Coffee Intelligence Rating",
+    "awards.a3.title":"SCA Member of the Year","awards.a3.desc":"Specialty Coffee Association",
+    "awards.a4.title":"Best New Roastery","awards.a4.desc":"Uzbekistan Business Awards",
+    "galleryPage.label":"Our World","galleryPage.title":"Gallery",
+    "gallery.drinks":"Drinks","gallery.interior":"Interior","gallery.events":"Events",
+    "gallery.g1":"Main Hall","gallery.g2":"Pour Over Session","gallery.g3":"Latte Art","gallery.g4":"Cupping Event",
+    "gallery.g5":"Bar Area","gallery.g6":"Cold Brew","gallery.g7":"Workshop 2024","gallery.g8":"Terrace","gallery.g9":"Espresso Bar",
+    "contactPage.label":"Get in Touch","contactPage.title":"Get in <em>Touch</em>","contactPage.findUs":"Find Us",
+    "contactPage.address":"Mirzo Ulugbek Street, 45<br/>Tashkent, Uzbekistan","contactPage.emailLabel":"Email","contactPage.sendMsg":"Send a Message",
+    "form.name":"Name","form.namePh":"Your name","form.phone":"Phone","form.email":"Email","form.emailPh":"email@address.com",
+    "form.subject":"Subject","form.opt1":"Table Reservation","form.opt2":"Corporate Order","form.opt3":"Workshop","form.opt4":"Other Question",
+    "form.message":"Message","form.messagePh":"Write your message...","form.submit":"Send →",
+    "booking.label":"Corporate","booking.title":"For Large Groups",
+    "booking.b1.title":"🎉 Events","booking.b1.desc":"Book a hall for 10–50 people","booking.b1.btn":"Book Now",
+    "booking.b2.title":"☕ Coffee Course","booking.b2.desc":"2-hour session with a barista","booking.b2.btn":"Sign Up",
+    "booking.b3.title":"🏢 Office Coffee","booking.b3.desc":"Freshly roasted delivery every day","booking.b3.btn":"Get a Contract",
+    "footer.mission":"We work to bring specialty coffee culture to Uzbekistan.",
+    "footer.pages":"Pages","footer.services":"Services","footer.contact":"Contact",
+    "footer.s1":"Table Reservation","footer.s2":"Coffee Workshop","footer.s3":"Office Coffee","footer.s4":"Delivery","footer.s5":"Gift Card",
+    "footer.copyright":"© 2025 Wanilla Coffee House. All rights reserved.","footer.madeWith":"Made with love in Tashkent ☕",
+    "cart.title":"Cart","cart.total":"Total:","cart.checkout":"Place Order →","cart.empty":"Your cart is empty","cart.addedMsg":" added to cart","cart.emptyToast":"Your cart is empty!","cart.orderPlaced":"🎉 Your order has been placed!",
+    "toast.emailInvalid":"Please enter a valid email address","toast.discountSent":"🎉 Your discount code has been emailed to you!",
+    "toast.fillAll":"Please fill in all fields","toast.formSent":"✓ Your message has been sent! We'll be in touch soon.",
+    "currency":"UZS"
+  },
+  ru: {
+    "nav.home":"Главная","nav.menu":"Меню","nav.story":"О нас","nav.gallery":"Галерея","nav.contact":"Контакты","nav.order":"Заказать",
+    "hero.tagline":"Ташкент · Спешелти кофе · 2018",
+    "hero.title":"Каждая <em>чашка</em><br/>хранит<br/>историю",
+    "hero.desc":"Отборные зёрна из Эфиопии, Колумбии и Бразилии. Свежая обжарка каждый день. Каждая чашка — результат многолетнего мастерства.",
+    "hero.btnMenu":"Смотреть меню","hero.btnStory":"Наша история",
+    "hero.tagOrigins":"Происхождений","hero.tagCert":"Сертификат","hero.tagYearsNum":"6 лет","hero.tagYears":"Опыта",
+    "hero.statCustomers":"Довольных клиентов","hero.statVarieties":"Сортов кофе","hero.statCountries":"Стран","hero.statYears":"Лет опыта",
+    "timer.label":"⚡ Специальное предложение","timer.title":"Второй кофе — <em>бесплатно</em>","timer.desc":"Каждый день с 14:00 до 16:00",
+    "timer.hours":"час","timer.minutes":"мин","timer.seconds":"сек","timer.btn":"Заказать сейчас",
+    "best.label":"Популярные заказы","best.title":"Любимцы гостей","best.badge1":"№1 Бестселлер","best.badgeShort":"Бестселлер","best.viewAll":"Посмотреть всё меню →",
+    "process.label":"Качество — не секрет","process.title":"От зерна до чашки",
+    "process.step1.title":"Выбор фермеров","process.step1.desc":"Каждый год мы лично посещаем фермеров и отбираем лучшие зёрна.",
+    "process.step2.title":"Малые партии обжарки","process.step2.desc":"Каждый сорт обжаривается отдельно, небольшими партиями, по своему профилю.",
+    "process.step3.title":"Мастера-бариста","process.step3.desc":"Бариста с сертификатом SCA, годами оттачивающие каждый метод заваривания.",
+    "process.step4.title":"К вашему столу","process.step4.desc":"Горячий, при правильной температуре, в нужное время — прямо в ваши руки.",
+    "reviews.label":"Отзывы гостей","reviews.title":"Что говорят о нас",
+    "reviews.r1":"«Не думал, что в Ташкенте есть такой кофе. Пуровер — лучший кофе, что я пробовал».",
+    "reviews.r2":"«Начинаю каждое утро здесь. Бариста зовут меня по имени — как дома».",
+    "reviews.r3":"«Cold Brew Tonic — лучшее изобретение лета. Прихожу за ним 2-3 раза в неделю».",
+    "reviews.r4":"«Латте-арт Нилюфар бесценен. Каждый раз новый рисунок в чашке — это уже искусство».",
+    "reviews.r5":"«Лучшее место для деловых встреч. Качественный кофе, уютная атмосфера».",
+    "reviews.r6":"«Впервые попробовал эфиопские сорта именно здесь. Теперь не могу пойти в другую кофейню».",
+    "role.designer":"Дизайнер","role.journalist":"Журналист","role.developer":"Разработчик","role.teacher":"Преподаватель","role.entrepreneur":"Предприниматель","role.architect":"Архитектор",
+    "newsletter.label":"Специальные предложения","newsletter.title":"Первый заказ — ","newsletter.discount":"скидка 15%",
+    "newsletter.desc":"Введите email и получите промокод мгновенно","newsletter.placeholder":"email@адрес.uz",
+    "newsletter.btn":"Получить скидку","newsletter.note":"Без спама. Отписаться можно в любой момент.",
+    "quick.addressLabel":"Адрес","quick.address":"Улица Мирзо Улугбека, 45<br/>Ташкент",
+    "quick.hoursLabel":"Часы работы","quick.hours":"Пн–Пт: 08:00–22:00<br/>Сб–Вс: 09:00–23:00",
+    "quick.phoneLabel":"Телефон","quick.deliveryLabel":"Доставка","quick.delivery":"По всему Ташкенту<br/>за 45 минут",
+    "menuPage.updated":"2025 · Обновлено","menuPage.title":"Наше <em>меню</em>","menuPage.desc":"У каждого напитка своя история",
+    "filter.all":"Все","filter.espresso":"Эспрессо","filter.cold":"Холодные напитки","filter.specialty":"Спешелти","filter.food":"Еда",
+    "cat.espresso":"На основе эспрессо","cat.specialty":"Спешелти","cat.cold":"Холодные напитки","cat.food":"Еда",
+    "btn.add":"+ Добавить","btn.addToCart":"В корзину",
+    "tag.floral":"Цветочный","tag.fruity":"Фруктовый","tag.bright":"Яркий","tag.strong":"Крепкий","tag.smooth":"Мягкий","tag.unique":"Уникальный","tag.complex":"Сложный","tag.clean":"Чистый",
+    "p.ethiopian.name":"Эфиопский Пуровер","p.ethiopian.origin":"Иргачеффе, Эфиопия","p.ethiopian.desc":"Цветочные и фруктовые ноты. Оттенки персика, жасмина и лимона.",
+    "p.vanilla.name":"Ванильный латте","p.vanilla.origin":"На основе капучино","p.vanilla.desc":"Натуральный экстракт ванили и нежная молочная пенка.",
+    "p.coldbrewtonic.name":"Колд брю тоник","p.coldbrewtonic.origin":"Настаивается 18 часов","p.coldbrewtonic.desc":"Колд брю + тоник + цедра лимона.",
+    "p.flatwhite.name":"Флэт уайт","p.flatwhite.origin":"Австралийский стиль","p.flatwhite.desc":"Двойной эспрессо, микропенка молока.",
+    "p.espresso.name":"Эспрессо","p.espresso.desc":"25 мл чистого эспрессо, крепкий и насыщенный.",
+    "p.cappuccino.name":"Капучино","p.cappuccino.desc":"Эспрессо, взбитое молоко и пенный слой.",
+    "p.latte.name":"Латте","p.latte.desc":"Эспрессо с большим количеством молока, лёгкая пенка.",
+    "p.macchiato.name":"Маккиато","p.macchiato.desc":"Эспрессо с ложкой молочной пенки сверху.",
+    "p.americano.name":"Американо","p.americano.desc":"Эспрессо и горячая вода.",
+    "p.cortado.name":"Кортадо","p.cortado.desc":"Равные части эспрессо и тёплого молока.",
+    "p.aeropress.name":"АэроПресс","p.signature.name":"Фирменный купаж","p.chemex.name":"Кемекс",
+    "p.coldbrewclassic.name":"Колд брю классик","p.coldbrewclassic.desc":"Настаивается в холодной воде 18 часов — мягкий и крепкий.",
+    "p.icedmatcha.name":"Матча со льдом","p.icedmatcha.desc":"Японская матча с холодным молоком.",
+    "p.frappe.name":"Эспрессо фраппе","p.frappe.desc":"Замороженный эспрессо-шейк.",
+    "p.croissant.name":"Круассан","p.croissant.desc":"Французский стиль, свежая выпечка каждый день.",
+    "p.cheesecake.name":"Кофейный чизкейк","p.cheesecake.desc":"На основе эспрессо и сливочного сыра.",
+    "p.avotoast.name":"Тост с авокадо","p.avotoast.desc":"Ремесленный хлеб, авокадо, яйцо, чили.",
+    "p.tiramisu.name":"Тирамису","p.tiramisu.desc":"Классический итальянский тирамису.",
+    "p.sandwich.name":"Сэндвич с курицей","p.sandwich.desc":"Курица, яйцо, салат,特ственный соус.",
+    "storyPage.years":"2018 — настоящее время","storyPage.title":"Одна <em>чашка</em> изменила всё",
+    "storyPage.originLabel":"Наше происхождение","storyPage.originTitle":"Из Эфиопии в Ташкент",
+    "storyPage.p1":"Мурод Каримов впервые попробовал настоящий спешелти-кофе во время поездки в Эфиопию в 2018 году. Этот день изменил его жизнь.",
+    "storyPage.p2":"Вернувшись в Ташкент, он открыл Wanilla — с миссией привнести культуру спешелти-кофе в Центральную Азию.",
+    "storyPage.p3":"Сегодня в команде 12 человек, импорт 15 тонн в год, более 50 дегустационных мероприятий.",
+    "storyPage.visitBtn":"Приходите к нам","storyPage.caption":"Эфиопия, Иргачеффе · 2018",
+    "storyPage.statTeam":"Сотрудников","storyPage.statImportNum":"15 т","storyPage.statImport":"Импорт в год","storyPage.statEvents":"Мероприятий в год","storyPage.statAwards":"Наград",
+    "values.label":"Почему мы?","values.title":"Наши ценности",
+    "values.v1.title":"Устойчивость","values.v1.desc":"Прямые договорённости с фермерами. Принципы Fair Trade.",
+    "values.v2.title":"Контроль качества","values.v2.desc":"Каждая партия проверяется Q-грейдером. Не ниже 80 баллов.",
+    "values.v3.title":"Образование","values.v3.desc":"Бесплатные каппинг-сессии каждый месяц. Знания о кофе — для всех.",
+    "values.v4.title":"Сообщество","values.v4.desc":"Бариста с сертификатом SCA. Их рост — наша миссия.",
+    "team.label":"За вашей чашкой","team.title":"Наша команда",
+    "team.m1.role":"Основатель и главный обжарщик","team.m1.desc":"Профессионал SCA. Лично посещает фермеров три раза в год.",
+    "team.m2.role":"Главный бариста","team.m2.desc":"Чемпионка Центральной Азии по латте-арту. Участница WBC.",
+    "team.m3.role":"Преподаватель по кофе","team.m3.desc":"Сертификат Q-грейдера. Проводит дегустации и мастер-классы.",
+    "team.m4.role":"Кондитер","team.m4.desc":"Обучалась в Париже. Создаёт блюда, идеально сочетающиеся с кофе.",
+    "awards.label":"Признание","awards.title":"Награды",
+    "awards.a1.title":"Лучший спешелти-кофе в Ташкенте","awards.a1.desc":"Central Asia Food & Beverage Awards",
+    "awards.a2.title":"Топ-10 кофеен Центральной Азии","awards.a2.desc":"Coffee Intelligence Rating",
+    "awards.a3.title":"Участник года SCA","awards.a3.desc":"Specialty Coffee Association",
+    "awards.a4.title":"Лучшая новая обжарочная","awards.a4.desc":"Бизнес-премия Узбекистана",
+    "galleryPage.label":"Наш мир","galleryPage.title":"Галерея",
+    "gallery.drinks":"Напитки","gallery.interior":"Интерьер","gallery.events":"Мероприятия",
+    "gallery.g1":"Главный зал","gallery.g2":"Сессия пуровер","gallery.g3":"Латте-арт","gallery.g4":"Каппинг-мероприятие",
+    "gallery.g5":"Барная зона","gallery.g6":"Колд брю","gallery.g7":"Мастер-класс 2024","gallery.g8":"Терраса","gallery.g9":"Эспрессо-бар",
+    "contactPage.label":"Связаться с нами","contactPage.title":"Свяжитесь с <em>нами</em>","contactPage.findUs":"Найдите нас",
+    "contactPage.address":"Улица Мирзо Улугбека, 45<br/>Ташкент, Узбекистан","contactPage.emailLabel":"Email","contactPage.sendMsg":"Отправить сообщение",
+    "form.name":"Имя","form.namePh":"Ваше имя","form.phone":"Телефон","form.email":"Email","form.emailPh":"email@адрес.uz",
+    "form.subject":"Тема","form.opt1":"Бронирование стола","form.opt2":"Корпоративный заказ","form.opt3":"Мастер-класс","form.opt4":"Другой вопрос",
+    "form.message":"Сообщение","form.messagePh":"Напишите ваше сообщение...","form.submit":"Отправить →",
+    "booking.label":"Корпоративным клиентам","booking.title":"Для больших групп",
+    "booking.b1.title":"🎉 Мероприятия","booking.b1.desc":"Забронируйте зал на 10–50 человек","booking.b1.btn":"Забронировать",
+    "booking.b2.title":"☕ Курс по кофе","booking.b2.desc":"2-часовое занятие с бариста","booking.b2.btn":"Записаться",
+    "booking.b3.title":"🏢 Кофе в офис","booking.b3.desc":"Свежая обжарка с доставкой каждый день","booking.b3.btn":"Заключить договор",
+    "footer.mission":"Мы работаем над тем, чтобы принести культуру спешелти-кофе в Узбекистан.",
+    "footer.pages":"Страницы","footer.services":"Услуги","footer.contact":"Контакты",
+    "footer.s1":"Бронирование стола","footer.s2":"Кофейный мастер-класс","footer.s3":"Кофе в офис","footer.s4":"Доставка","footer.s5":"Подарочная карта",
+    "footer.copyright":"© 2025 Wanilla Coffee House. Все права защищены.","footer.madeWith":"Сделано с любовью в Ташкенте ☕",
+    "cart.title":"Корзина","cart.total":"Итого:","cart.checkout":"Оформить заказ →","cart.empty":"Корзина пуста","cart.addedMsg":" добавлен(а) в корзину","cart.emptyToast":"Корзина пуста!","cart.orderPlaced":"🎉 Ваш заказ принят!",
+    "toast.emailInvalid":"Пожалуйста, введите корректный email","toast.discountSent":"🎉 Промокод отправлен на вашу почту!",
+    "toast.fillAll":"Пожалуйста, заполните все поля","toast.formSent":"✓ Сообщение отправлено! Мы скоро свяжемся с вами.",
+    "currency":"сум"
+  },
+  uz: {
+    "nav.home":"Bosh sahifa","nav.menu":"Menyu","nav.story":"Hikoyamiz","nav.gallery":"Galereya","nav.contact":"Aloqa","nav.order":"Buyurtma",
+    "hero.tagline":"Toshkent · Specialty Kofe · 2018",
+    "hero.title":"Har bir<br/><em>qultumda</em><br/>hikoya bor",
+    "hero.desc":"Efiopiya, Kolumbiya va Braziliyadan qo'lda tanlangan donalar. Har kuni yangi qovurilgan. Har bir piyola — biz bilan sanab o'tgan yillarning mahsuli.",
+    "hero.btnMenu":"Menyuni ko'rish","hero.btnStory":"Bizning hikoya",
+    "hero.tagOrigins":"Nav","hero.tagCert":"Sertifikat","hero.tagYearsNum":"6 yil","hero.tagYears":"Tajriba",
+    "hero.statCustomers":"Xursand mijoz","hero.statVarieties":"Kofe turi","hero.statCountries":"Mamlakat","hero.statYears":"Yil tajriba",
+    "timer.label":"⚡ Bugungi maxsus taklif","timer.title":"Ikkinchi kofeingiz — <em>bepul</em>","timer.desc":"Har kuni soat 14:00 – 16:00 gacha",
+    "timer.hours":"soat","timer.minutes":"daqiqa","timer.seconds":"soniya","timer.btn":"Hozir buyurtma",
+    "best.label":"Eng ko'p buyurtma","best.title":"Mijozlar sevgisi","best.badge1":"№1 Bestseller","best.badgeShort":"Bestseller","best.viewAll":"Barcha menyuni ko'rish →",
+    "process.label":"Sifat sir emas","process.title":"Donadan piyolaga",
+    "process.step1.title":"Fermer tanlovi","process.step1.desc":"Har yili biz bevosita fermerlarga borib, eng yaxshi donalarni tanlaymiz.",
+    "process.step2.title":"Kichik partiya","process.step2.desc":"Har nav alohida profilda, kichik partiyalarda qovuriladi.",
+    "process.step3.title":"Usta barista","process.step3.desc":"SCA sertifikatli baristalar har metoddan yillar davomida o'rganishgan.",
+    "process.step4.title":"Sizning stolga","process.step4.desc":"Issiq, to'g'ri temperaturada, to'g'ri vaqtda qo'lingizga.",
+    "reviews.label":"Mijozlar fikri","reviews.title":"Ular nima deydi",
+    "reviews.r1":"\"Toshkentda shu sifatdagi kofe borligini bilmagan edim. Pour over — hayotimda tatib ko'rgan eng yaxshi kofem.\"",
+    "reviews.r2":"\"Har kuni ertalab shu yerdan boshlayman. Baristalar meni nomim bilan chaqiradi — bu yerda uy kabi.\"",
+    "reviews.r3":"\"Cold Brew Tonic — yozning ixtirosi. Har hafta 2-3 marta kelib ichaman.\"",
+    "reviews.r4":"\"Latte art bo'yicha Nilufar xonim bebaho. Har safar chashkada yangi rasm — bu endi san'at.\"",
+    "reviews.r5":"\"Biznes uchrashuv uchun eng yaxshi joy. Sifatli kofe, qulay muhit.\"",
+    "reviews.r6":"\"Ethiopian navlarini birinchi marta shu yerda tatib ko'rdim. Endi boshqa kofexonaga ketolmayman.\"",
+    "role.designer":"Dizayner","role.journalist":"Jurnalist","role.developer":"Dasturchi","role.teacher":"O'qituvchi","role.entrepreneur":"Tadbirkor","role.architect":"Memar",
+    "newsletter.label":"Maxsus takliflar","newsletter.title":"Birinchi buyurtma — ","newsletter.discount":"15% chegirma",
+    "newsletter.desc":"Email kiriting va chegirma kodingizni darhol oling","newsletter.placeholder":"email@manzil.uz",
+    "newsletter.btn":"Chegirma olish","newsletter.note":"Spam yubormaymiz. Istalgan vaqt bekor qilishingiz mumkin.",
+    "quick.addressLabel":"Manzil","quick.address":"Mirzo Ulug'bek ko'chasi, 45<br/>Toshkent",
+    "quick.hoursLabel":"Ish vaqti","quick.hours":"Du–Ju: 08:00–22:00<br/>Sh–Ya: 09:00–23:00",
+    "quick.phoneLabel":"Telefon","quick.deliveryLabel":"Yetkazib berish","quick.delivery":"Toshkent bo'ylab<br/>45 daqiqada",
+    "menuPage.updated":"2025 · Yangilangan","menuPage.title":"Bizning <em>Menyu</em>","menuPage.desc":"Har bir ichimlik o'z tarixi bilan",
+    "filter.all":"Hammasi","filter.espresso":"Espresso","filter.cold":"Sovuq","filter.specialty":"Specialty","filter.food":"Taomlar",
+    "cat.espresso":"Espresso asosli","cat.specialty":"Specialty","cat.cold":"Sovuq ichimliklar","cat.food":"Taomlar",
+    "btn.add":"+ Savat","btn.addToCart":"Savatchaga",
+    "tag.floral":"Floral","tag.fruity":"Fruktli","tag.bright":"Yorqin","tag.strong":"Kuchli","tag.smooth":"Tekis","tag.unique":"Noyob","tag.complex":"Murakkab","tag.clean":"Toza",
+    "p.ethiopian.name":"Ethiopian Pour Over","p.ethiopian.origin":"Yirgacheffe, Efiopiya","p.ethiopian.desc":"Gul va meva lazzatlari. Ko'k shaftoli, nilufar va limon notalari.",
+    "p.vanilla.name":"Vanilla Latte","p.vanilla.origin":"Cappuccino asosida","p.vanilla.desc":"Tabiiy vanil ekstrakti va yumshoq sut ko'pigi.",
+    "p.coldbrewtonic.name":"Cold Brew Tonic","p.coldbrewtonic.origin":"18 soat dastlangan","p.coldbrewtonic.desc":"Cold brew + tonic + limon qobig'i.",
+    "p.flatwhite.name":"Flat White","p.flatwhite.origin":"Avstraliya uslubi","p.flatwhite.desc":"Ikki shot espresso, mikro ko'pik sut.",
+    "p.espresso.name":"Espresso","p.espresso.desc":"25 ml sof espresso, kuchli va to'q.",
+    "p.cappuccino.name":"Cappuccino","p.cappuccino.desc":"Espresso, steamed milk va ko'pikli qatlam.",
+    "p.latte.name":"Latte","p.latte.desc":"Espresso va ko'p steamed milk, engil ko'pik.",
+    "p.macchiato.name":"Macchiato","p.macchiato.desc":"Espresso ustiga bir qoshiq ko'pikli sut.",
+    "p.americano.name":"Americano","p.americano.desc":"Espresso va issiq suv.",
+    "p.cortado.name":"Cortado","p.cortado.desc":"Tenglikda espresso va iliq sut.",
+    "p.aeropress.name":"AeroPress","p.signature.name":"Signature Blend","p.chemex.name":"Chemex",
+    "p.coldbrewclassic.name":"Cold Brew Classic","p.coldbrewclassic.desc":"18 soat muzda dastlangan, yumshoq va kuchli.",
+    "p.icedmatcha.name":"Iced Matcha","p.icedmatcha.desc":"Yaponiya matcha + muzli sut.",
+    "p.frappe.name":"Espresso Frappe","p.frappe.desc":"Muzlangan espresso shake.",
+    "p.croissant.name":"Kruassan","p.croissant.desc":"Frantsuz uslubida, har kuni yangi.",
+    "p.cheesecake.name":"Kofe Cheesecake","p.cheesecake.desc":"Espresso va krem pishloq asosida.",
+    "p.avotoast.name":"Avokado Tost","p.avotoast.desc":"Artisan non, avokado, tuxum, chili.",
+    "p.tiramisu.name":"Tiramisu","p.tiramisu.desc":"Klassik italyan tiramisuyu.",
+    "p.sandwich.name":"Tovuq Sendvich","p.sandwich.desc":"Tovuq, tuxum, salat, maxsus sous.",
+    "storyPage.years":"2018 — bugun","storyPage.title":"Bir <em>finjon</em> hamma narsani o'zgartirdi",
+    "storyPage.originLabel":"Kelib chiqishimiz","storyPage.originTitle":"Efiopiyadan Toshkentga",
+    "storyPage.p1":"Murod Karimov 2018 yilda Efiopiyaga sayohat paytida birinchi marta haqiqiy specialty kofeni tatib ko'rdi. O'sha kun uning hayotini o'zgartirdi.",
+    "storyPage.p2":"Toshkentga qaytib, u Wanilla'ni ochdi — Markaziy Osiyoga specialty kofe madaniyatini olib kelish missiyasi bilan.",
+    "storyPage.p3":"Bugun jamoa 12 kishi, yiliga 15 tonna import, 50+ tasting eventlar.",
+    "storyPage.visitBtn":"Bizni tashrif buyuring","storyPage.caption":"Efiopiya, Yirgacheffe · 2018",
+    "storyPage.statTeam":"Xodim","storyPage.statImportNum":"15 t","storyPage.statImport":"Yillik import","storyPage.statEvents":"Yillik event","storyPage.statAwards":"Mukofot",
+    "values.label":"Nima uchun biz?","values.title":"Qadriyatlarimiz",
+    "values.v1.title":"Barqarorlik","values.v1.desc":"Fermerlar bilan to'g'ridan-to'g'ri shartnoma. Fair Trade tamoyillari.",
+    "values.v2.title":"Sifat nazorati","values.v2.desc":"Har partiya Q-Grader tomonidan tekshiriladi. 80 balldan past kirmaydi.",
+    "values.v3.title":"Ta'lim","values.v3.desc":"Har oy bepul cupping sessiyalari. Kofe bilish — hammaning huquqi.",
+    "values.v4.title":"Jamoa","values.v4.desc":"SCA sertifikatli baristalar. Ularning o'sishi — bizning maqsadimiz.",
+    "team.label":"Piyolangiz ortida","team.title":"Bizning jamoa",
+    "team.m1.role":"Asoschisi & Head Roaster","team.m1.desc":"SCA Professional. Yiliga 3 marta fermerlarni bevosita ziyorat qiladi.",
+    "team.m2.role":"Head Barista","team.m2.desc":"Markaziy Osiyo Latte Art chempioni. WBC ishtirokchisi.",
+    "team.m3.role":"Kofe Muallimi","team.m3.desc":"Q-Grader sertifikati. Tasting va workshop'larni olib boradi.",
+    "team.m4.role":"Pastry Chef","team.m4.desc":"Parij kulinariya maktabi. Kofe bilan uyg'un taomlar yaratadi.",
+    "awards.label":"Tan olinish","awards.title":"Mukofotlar",
+    "awards.a1.title":"Toshkentdagi Eng Yaxshi Specialty Kofe","awards.a1.desc":"Central Asia Food & Beverage Awards",
+    "awards.a2.title":"O'rta Osiyoda Top 10 Kofexona","awards.a2.desc":"Coffee Intelligence Rating",
+    "awards.a3.title":"SCA Yilning A'zosi","awards.a3.desc":"Specialty Coffee Association",
+    "awards.a4.title":"Eng Yaxshi Yangi Roastery","awards.a4.desc":"O'zbekiston Biznes Mukofotlari",
+    "galleryPage.label":"Bizning dunyo","galleryPage.title":"Galereya",
+    "gallery.drinks":"Ichimliklar","gallery.interior":"Interyer","gallery.events":"Tadbirlar",
+    "gallery.g1":"Asosiy zal","gallery.g2":"Pour Over sessiya","gallery.g3":"Latte Art","gallery.g4":"Cupping Event",
+    "gallery.g5":"Bar zona","gallery.g6":"Cold Brew","gallery.g7":"Workshop 2024","gallery.g8":"Terassa","gallery.g9":"Espresso bar",
+    "contactPage.label":"Muloqot","contactPage.title":"Biz bilan <em>bog'laning</em>","contactPage.findUs":"Bizni toping",
+    "contactPage.address":"Mirzo Ulug'bek ko'chasi, 45<br/>Toshkent, O'zbekiston","contactPage.emailLabel":"Email","contactPage.sendMsg":"Xabar yuboring",
+    "form.name":"Ism","form.namePh":"Ismingiz","form.phone":"Telefon","form.email":"Email","form.emailPh":"email@manzil.uz",
+    "form.subject":"Mavzu","form.opt1":"Stol band qilish","form.opt2":"Korporativ buyurtma","form.opt3":"Workshop","form.opt4":"Boshqa savol",
+    "form.message":"Xabar","form.messagePh":"Xabaringizni yozing...","form.submit":"Yuborish →",
+    "booking.label":"Korporativ","booking.title":"Katta guruh uchun",
+    "booking.b1.title":"🎉 Tadbirlar","booking.b1.desc":"10–50 kishilik zal band qilish","booking.b1.btn":"Band qilish",
+    "booking.b2.title":"☕ Kofe Kursi","booking.b2.desc":"Barista bilan 2 soatlik mashg'ulot","booking.b2.btn":"Ro'yxatdan o'tish",
+    "booking.b3.title":"🏢 Ofis kofe","booking.b3.desc":"Har kuni yangi qovurilgan yetkazib berish","booking.b3.btn":"Shartnoma",
+    "footer.mission":"Specialty kofe madaniyatini O'zbekistonga olib kelish missiyasi bilan ishlaymiz.",
+    "footer.pages":"Sahifalar","footer.services":"Xizmatlar","footer.contact":"Bog'lanish",
+    "footer.s1":"Stol band qilish","footer.s2":"Kofe Workshop","footer.s3":"Ofis kofe","footer.s4":"Yetkazib berish","footer.s5":"Sovg'a kartasi",
+    "footer.copyright":"© 2025 Wanilla Coffee House. Barcha huquqlar himoyalangan.","footer.madeWith":"Toshkentda muhabbat bilan yaratildi ☕",
+    "cart.title":"Savat","cart.total":"Jami:","cart.checkout":"Buyurtma berish →","cart.empty":"Savat bo'sh","cart.addedMsg":" savatchaga qo'shildi","cart.emptyToast":"Savat bo'sh!","cart.orderPlaced":"🎉 Buyurtmangiz qabul qilindi!",
+    "toast.emailInvalid":"Email manzilni to'g'ri kiriting","toast.discountSent":"🎉 Chegirma kodingiz emailga yuborildi!",
+    "toast.fillAll":"Barcha maydonlarni to'ldiring","toast.formSent":"✓ Xabaringiz yuborildi! Tez orada bog'lanamiz.",
+    "currency":"so'm"
+  }
+};
+
+let currentLang = 'en';
+
+function i18n(key) {
+  return (translations[currentLang] && translations[currentLang][key]) || key;
+}
+
+function applyTranslations() {
+  document.documentElement.lang = currentLang;
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    const val = i18n(key);
+    el.innerHTML = val;
+  });
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+    const key = el.getAttribute('data-i18n-placeholder');
+    el.setAttribute('placeholder', i18n(key));
+  });
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.lang === currentLang);
+  });
+  renderCart();
+}
+
+function setLanguage(lang) {
+  currentLang = lang;
+  applyTranslations();
+}
+
+// ── LOADER ──
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('loader').classList.add('closed');
+    animateNumbers();
+    startTimer();
+    createParticles();
+    setupReveal();
+  }, 900);
+});
+
+// ── PAGES ──
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(s => s.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  document.querySelectorAll('.nav-link').forEach(l => {
+    l.classList.toggle('active', l.dataset.page === id);
+  });
+  setTimeout(setupReveal, 150);
+}
+
+// ── NAV SCROLL ──
+window.addEventListener('scroll', () => {
+  document.getElementById('nav').classList.toggle('shadow', window.scrollY > 20);
+});
+
+// ── BURGER MENU ──
+const burger = document.getElementById('burger');
+const mobileMenu = document.getElementById('mobile-menu');
+burger.addEventListener('click', () => {
+  burger.classList.toggle('open');
+  mobileMenu.classList.toggle('open');
+});
+function closeMobileMenu() {
+  burger.classList.remove('open');
+  mobileMenu.classList.remove('open');
+}
+
+// ── NUMBER ANIMATION ──
+function animateNumbers() {
+  document.querySelectorAll('.stat-number').forEach(el => {
+    const target = parseInt(el.dataset.count);
+    const duration = 1800;
+    const start = performance.now();
+    function update(now) {
+      const elapsed = now - start;
+      const progress = Math.min(elapsed / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      el.textContent = Math.floor(eased * target).toLocaleString();
+      if (progress < 1) requestAnimationFrame(update);
+      else el.textContent = target.toLocaleString();
+    }
+    requestAnimationFrame(update);
+  });
+}
+
+// ── TIMER ──
+function startTimer() {
+  function update() {
+    const now = new Date();
+    const target = new Date(now);
+    target.setHours(16, 0, 0, 0);
+    let remaining = target - now;
+    if (remaining < 0) remaining += 86400000;
+    const h = Math.floor(remaining / 3600000);
+    const m = Math.floor((remaining % 3600000) / 60000);
+    const s = Math.floor((remaining % 60000) / 1000);
+    const fmt = n => String(n).padStart(2, '0');
+    document.getElementById('timer-hours').textContent = fmt(h);
+    document.getElementById('timer-minutes').textContent = fmt(m);
+    document.getElementById('timer-seconds').textContent = fmt(s);
+  }
+  update();
+  setInterval(update, 1000);
+}
+
+// ── PARTICLES ──
+function createParticles() {
+  const container = document.getElementById('particles');
+  if (!container) return;
+  for (let i = 0; i < 12; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const s = Math.random() * 14 + 6;
+    p.style.cssText = `
+      width:${s}px;height:${s * 1.5}px;
+      left:${Math.random() * 100}%;top:${Math.random() * 100}%;
+      animation-delay:${Math.random() * 6}s;
+      animation-duration:${6 + Math.random() * 4}s;
+      opacity:${0.08 + Math.random() * 0.12};
+    `;
+    container.appendChild(p);
+  }
+}
+
+// ── MENU FILTER ──
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const f = btn.dataset.filter;
+    document.querySelectorAll('.menu-category').forEach(cat => {
+      if (f === 'all' || cat.dataset.category === f) {
+        cat.classList.remove('hidden');
+      } else {
+        cat.classList.add('hidden');
+      }
+    });
+  });
+});
+
+// ── GALLERY FILTER ──
+document.querySelectorAll('.gallery-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.gallery-tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    const gt = tab.dataset.galleryType;
+    document.querySelectorAll('.gallery-item').forEach(el => {
+      const visible = gt === 'all' || el.dataset.galleryType === gt;
+      el.classList.toggle('hidden', !visible);
+    });
+  });
+});
+
+// ── LIGHTBOX ──
+document.querySelectorAll('.gallery-item').forEach(el => {
+  el.addEventListener('click', () => {
+    const caption = el.querySelector('.gallery-overlay span')?.textContent || '';
+    const clone = el.querySelector('.gallery-image').cloneNode(true);
+    const lbImage = document.getElementById('lb-image');
+    lbImage.innerHTML = '';
+    lbImage.appendChild(clone);
+    document.getElementById('lb-caption').textContent = caption;
+    document.getElementById('lightbox').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  });
+});
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+
+// ── REVIEWS CAROUSEL ──
+let reviewIndex = 0;
+const reviewsScroll = document.getElementById('reviews-scroll');
+function computeReviews() {
+  const cardWidth = 340 + 20;
+  const visible = Math.floor(reviewsScroll.parentElement.offsetWidth / cardWidth) || 1;
+  return { cardWidth, visible, total: reviewsScroll.children.length };
+}
+document.getElementById('review-next').addEventListener('click', () => {
+  const { cardWidth, visible, total } = computeReviews();
+  reviewIndex = Math.min(reviewIndex + 1, total - visible);
+  reviewsScroll.style.transform = `translateX(-${reviewIndex * cardWidth}px)`;
+});
+document.getElementById('review-prev').addEventListener('click', () => {
+  const { cardWidth } = computeReviews();
+  reviewIndex = Math.max(reviewIndex - 1, 0);
+  reviewsScroll.style.transform = `translateX(-${reviewIndex * cardWidth}px)`;
+});
+
+// ── CART ──
+let cart = [];
+function addToCart(btn, name, price) {
+  const existing = cart.find(e => e.name === name);
+  if (existing) {
+    existing.qty++;
+  } else {
+    cart.push({ name, price, qty: 1, id: Date.now() + Math.random() });
+  }
+  renderCart();
+  showToast(`✓ ${name}${i18n('cart.addedMsg')}`);
+  const original = btn.innerHTML;
+  btn.textContent = '✓';
+  btn.style.background = '#5c7a4e';
+  btn.style.borderColor = '#5c7a4e';
+  btn.style.color = '#fff';
+  setTimeout(() => {
+    btn.innerHTML = original;
+    btn.style.background = '';
+    btn.style.borderColor = '';
+    btn.style.color = '';
+  }, 1400);
+}
+function renderCart() {
+  const list = document.getElementById('cart-list');
+  const count = cart.reduce((a, e) => a + e.qty, 0);
+  const total = cart.reduce((a, e) => a + e.price * e.qty, 0);
+  document.getElementById('cart-count').textContent = count;
+  document.getElementById('cart-total').textContent = total.toLocaleString() + " " + i18n('currency');
+  if (cart.length === 0) {
+    list.innerHTML = `<div class="cart-empty"><span>🛒</span><p>${i18n('cart.empty')}</p></div>`;
+    return;
+  }
+  list.innerHTML = cart.map(el => `
+    <div class="cart-item">
+      <div class="cart-item-info">
+        <strong>${el.name}</strong>
+        <span>${el.price.toLocaleString()} × ${el.qty} = ${(el.price * el.qty).toLocaleString()} ${i18n('currency')}</span>
+      </div>
+      <button class="cart-item-delete" onclick="removeFromCart(${el.id})">×</button>
+    </div>
+  `).join('');
+}
+function removeFromCart(id) {
+  cart = cart.filter(e => e.id !== id);
+  renderCart();
+}
+function openCart() {
+  document.getElementById('cart-panel').classList.add('open');
+  document.getElementById('cart-overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeCart() {
+  document.getElementById('cart-panel').classList.remove('open');
+  document.getElementById('cart-overlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function placeOrder() {
+  if (cart.length === 0) { showToast(i18n('cart.emptyToast')); return; }
+  cart = [];
+  renderCart();
+  closeCart();
+  showToast(i18n('cart.orderPlaced'));
+}
+renderCart();
+
+// ── HEART TOGGLE ──
+function toggleHeart(btn) {
+  btn.classList.toggle('favorited');
+  btn.textContent = btn.classList.contains('favorited') ? '♥' : '♡';
+}
+
+// ── NEWSLETTER ──
+function subscribe() {
+  const input = document.getElementById('newsletter-email');
+  if (!input.value.includes('@') || !input.value.includes('.')) {
+    showToast(i18n('toast.emailInvalid'));
+    input.focus();
+    return;
+  }
+  showToast(i18n('toast.discountSent'));
+  input.value = '';
+}
+
+// ── FORM SUBMIT ──
+function submitForm() {
+  const form = document.getElementById('contact-form');
+  const inputs = form.querySelectorAll('input, textarea');
+  let complete = true;
+  inputs.forEach(inp => {
+    if (!inp.value.trim()) {
+      complete = false;
+      inp.style.borderColor = '#c0392b';
+      setTimeout(() => inp.style.borderColor = '', 2000);
+    }
+  });
+  if (!complete) { showToast(i18n('toast.fillAll')); return; }
+  showToast(i18n('toast.formSent'));
+  inputs.forEach(inp => inp.value = '');
+}
+
+// ── TOAST ──
+let toastTimer;
+function showToast(message) {
+  const el = document.getElementById('toast');
+  el.textContent = message;
+  el.classList.add('open');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('open'), 2800);
+}
+
+// ── REVEAL ──
+const revealObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('revealed');
+      revealObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+
+function setupReveal() {
+  document.querySelectorAll('.rv:not(.revealed)').forEach(el => revealObs.observe(el));
+}
+
+// ── HORIZONTAL SCROLL DRAG ──
+document.querySelectorAll('.h-scroll').forEach(el => {
+  let isDown = false, startX, scrollStart;
+  el.addEventListener('mousedown', e => {
+    isDown = true;
+    startX = e.pageX - el.offsetLeft;
+    scrollStart = el.scrollLeft;
+    el.style.cursor = 'grabbing';
+  });
+  el.addEventListener('mouseleave', () => { isDown = false; el.style.cursor = 'grab'; });
+  el.addEventListener('mouseup', () => { isDown = false; el.style.cursor = 'grab'; });
+  el.addEventListener('mousemove', e => {
+    if (!isDown) return;
+    e.preventDefault();
+    const x = e.pageX - el.offsetLeft;
+    el.scrollLeft = scrollStart - (x - startX) * 1.2;
+  });
+});
+
+// ── INITIAL SETUP ──
+applyTranslations();
+showPage('home');
+</script>
+</body>
+</html>
